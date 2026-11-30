@@ -35,6 +35,22 @@
     },
     {
       "month": 1,
+      "day": 1,
+      "name": "斉藤始",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 1,
+      "day": 1,
+      "name": "ジュリ",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130744?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 1,
       "day": 2,
       "name": "西条節子",
       "work": "ツインエンジェルシリーズ"
@@ -44,6 +60,38 @@
       "day": 2,
       "name": "六平銀次郎",
       "work": "ウマ娘"
+    },
+    {
+      "month": 1,
+      "day": 2,
+      "name": "角谷 拳一",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/131579?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 1,
+      "day": 3,
+      "name": "大神一郎",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/1/",
+      "machine_source": "https://www.sammy.co.jp/japanese/news/2017/658.html"
+    },
+    {
+      "month": 1,
+      "day": 6,
+      "name": "遠見千鶴",
+      "work": "蒼穹のファフナー",
+      "source": "http://fafner-beyond.jp/character/",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20261118.pdf"
+    },
+    {
+      "month": 1,
+      "day": 6,
+      "name": "キャミィ",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130450?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
     },
     {
       "month": 1,
@@ -59,6 +107,14 @@
     },
     {
       "month": 1,
+      "day": 8,
+      "name": "神崎すみれ",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/1/",
+      "machine_source": "https://www.sammy.co.jp/japanese/news/2017/658.html"
+    },
+    {
+      "month": 1,
       "day": 9,
       "name": "犬塚キューマ",
       "work": "革命機ヴァルヴレイヴ"
@@ -68,6 +124,22 @@
       "day": 10,
       "name": "ヨシュア・ユークリウス",
       "work": "Re:ゼロから始める異世界生活"
+    },
+    {
+      "month": 1,
+      "day": 10,
+      "name": "アラド・メルダース",
+      "work": "マクロスΔ",
+      "source": "https://x.com/macrossD/status/2009822510536081513",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/tool/03/press_20210216.pdf"
+    },
+    {
+      "month": 1,
+      "day": 10,
+      "name": "星名百合亜",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
     },
     {
       "month": 1,
@@ -86,6 +158,22 @@
       "day": 12,
       "name": "リカード・ウェルキン",
       "work": "Re:ゼロから始める異世界生活"
+    },
+    {
+      "month": 1,
+      "day": 13,
+      "name": "コーネリア・リ・ブリタニア",
+      "work": "コードギアス 反逆のルルーシュ",
+      "source": "https://x.com/geass_game/status/2010728483270607007",
+      "machine_source": "https://www.bandainamcosevens.co.jp/product/pachislot/%E3%82%B9%E3%83%9E%E3%82%B9%E3%83%AD-%E3%82%B3%E3%83%BC%E3%83%89%E3%82%AE%E3%82%A2%E3%82%B9-%E5%8F%8D%E9%80%86%E3%81%AE%E3%83%AB%E3%83%AB%E3%83%BC%E3%82%B7%E3%83%A5%EF%BC%8F%E5%BE%A9%E6%B4%BB%E3%81%AE/"
+    },
+    {
+      "month": 1,
+      "day": 14,
+      "name": "カイリ",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130867?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
     },
     {
       "month": 1,
@@ -111,6 +199,14 @@
       "name": "ケイ",
       "work": "ガールズ＆パンツァー",
       "source": "https://girls-und-panzer-finale.jp/goods/birthday-sweets-kei-20241213/"
+    },
+    {
+      "month": 1,
+      "day": 17,
+      "name": "アーマーキング",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/armor-king",
+      "machine_source": "https://yamasa-next.co.jp/slots"
     },
     {
       "month": 1,
@@ -141,6 +237,14 @@
       "day": 23,
       "name": "白鳥星座の氷河",
       "work": "聖闘士星矢"
+    },
+    {
+      "month": 1,
+      "day": 23,
+      "name": "西条未来",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
     },
     {
       "month": 1,
@@ -180,9 +284,33 @@
     },
     {
       "month": 1,
+      "day": 27,
+      "name": "南野ハナ",
+      "work": "沖ドキ！シリーズ",
+      "source": "https://x.com/UniSlotStreet/status/1353900471946121216",
+      "machine_source": "https://www.universal-777.com/product/slot/okidoki_duo_encore/"
+    },
+    {
+      "month": 1,
       "day": 28,
       "name": "ナキ",
       "work": "東京喰種"
+    },
+    {
+      "month": 1,
+      "day": 28,
+      "name": "天子",
+      "work": "コードギアス 反逆のルルーシュ",
+      "source": "https://x.com/GEASSPROJECT/status/2016164294493339825",
+      "machine_source": "https://www.bandainamcosevens.co.jp/product/pachislot/%E3%82%B9%E3%83%9E%E3%82%B9%E3%83%AD-%E3%82%B3%E3%83%BC%E3%83%89%E3%82%AE%E3%82%A2%E3%82%B9-%E5%8F%8D%E9%80%86%E3%81%AE%E3%83%AB%E3%83%AB%E3%83%BC%E3%82%B7%E3%83%A5%EF%BC%8F%E5%BE%A9%E6%B4%BB%E3%81%AE/"
+    },
+    {
+      "month": 1,
+      "day": 28,
+      "name": "迫水典通",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/3/",
+      "machine_source": "https://www.sammy.co.jp/japanese/products/pachislot/2012/"
     },
     {
       "month": 1,
@@ -212,6 +340,14 @@
     },
     {
       "month": 2,
+      "day": 1,
+      "name": "アナライザー",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 2,
       "day": 2,
       "name": "レム＆ラム",
       "work": "Re:ゼロから始める異世界生活"
@@ -221,6 +357,30 @@
       "day": 2,
       "name": "連坊小路アキラ",
       "work": "革命機ヴァルヴレイヴ"
+    },
+    {
+      "month": 2,
+      "day": 2,
+      "name": "ロイド・アスプルンド",
+      "work": "コードギアス 反逆のルルーシュ",
+      "source": "https://x.com/geass_game/status/1753070723743060454",
+      "machine_source": "https://www.bandainamcosevens.co.jp/product/pachislot/%E3%82%B9%E3%83%9E%E3%82%B9%E3%83%AD-%E3%82%B3%E3%83%BC%E3%83%89%E3%82%AE%E3%82%A2%E3%82%B9-%E5%8F%8D%E9%80%86%E3%81%AE%E3%83%AB%E3%83%AB%E3%83%BC%E3%82%B7%E3%83%A5%EF%BC%8F%E5%BE%A9%E6%B4%BB%E3%81%AE/"
+    },
+    {
+      "month": 2,
+      "day": 2,
+      "name": "田村源九郎",
+      "work": "大工の源さんシリーズ",
+      "source": "https://x.com/sanyobussan/status/1488649036538138625",
+      "machine_source": "https://www.sanyobussan.co.jp/products/pk_daikunogensan_idaten/"
+    },
+    {
+      "month": 2,
+      "day": 2,
+      "name": "ビリー",
+      "work": "HANABIシリーズ",
+      "source": "https://x.com/UniSlotStreet/status/1356074796694515715",
+      "machine_source": "https://www.universal-777.com/product/slot/hanabi_2026/"
     },
     {
       "month": 2,
@@ -242,9 +402,33 @@
     },
     {
       "month": 2,
+      "day": 4,
+      "name": "シー・カプリス",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/3/",
+      "machine_source": "https://www.sammy.co.jp/japanese/products/pachislot/2012/"
+    },
+    {
+      "month": 2,
+      "day": 5,
+      "name": "ラクス・クライン",
+      "work": "機動戦士ガンダムSEED",
+      "source": "https://www.sunrise-inc.co.jp/work/news.php?id=21233",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20260610_2.pdf"
+    },
+    {
+      "month": 2,
       "day": 6,
       "name": "ルンルン",
       "work": "ツインエンジェルシリーズ"
+    },
+    {
+      "month": 2,
+      "day": 6,
+      "name": "ジロー",
+      "work": "ゲッターマウスシリーズ",
+      "source": "https://x.com/UniSlotStreet/status/1357524351738736642",
+      "machine_source": "https://www.universal-777.com/product/slot/getter_2027/"
     },
     {
       "month": 2,
@@ -254,9 +438,25 @@
     },
     {
       "month": 2,
+      "day": 7,
+      "name": "ザフィーナ",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/zafina",
+      "machine_source": "https://yamasa-next.co.jp/slots"
+    },
+    {
+      "month": 2,
       "day": 8,
       "name": "ビコーペガサス",
       "work": "ウマ娘"
+    },
+    {
+      "month": 2,
+      "day": 8,
+      "name": "ルラ＆ルル",
+      "work": "マジカルハロウィンシリーズ",
+      "source": "https://www.konami.com/amusement/psm/portal/magihallo/dl_wp_birthday2022.html",
+      "machine_source": "https://www.konami.com/amusement/psm/slot/magihallo-bt/"
     },
     {
       "month": 2,
@@ -266,9 +466,33 @@
     },
     {
       "month": 2,
+      "day": 9,
+      "name": "マイク",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/100880?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 2,
       "day": 11,
       "name": "サチ",
       "work": "ソードアート・オンライン"
+    },
+    {
+      "month": 2,
+      "day": 11,
+      "name": "ミラージュ・ファリーナ・ジーナス",
+      "work": "マクロスΔ",
+      "source": "https://x.com/macrossD/status/1889147347642593676",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/tool/03/press_20210216.pdf"
+    },
+    {
+      "month": 2,
+      "day": 11,
+      "name": "真田志郎",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
     },
     {
       "month": 2,
@@ -284,6 +508,14 @@
     },
     {
       "month": 2,
+      "day": 13,
+      "name": "シャーロット・E・イェーガー",
+      "work": "ストライクウィッチーズ",
+      "source": "https://w-witch.jp/strike_witches-rtb/character/",
+      "machine_source": "https://www.oizumi.co.jp/machine/sw/index.html"
+    },
+    {
+      "month": 2,
       "day": 14,
       "name": "ペトラ・レイテ",
       "work": "Re:ゼロから始める異世界生活"
@@ -296,9 +528,49 @@
     },
     {
       "month": 2,
+      "day": 14,
+      "name": "ケン・マスターズ",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130245?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 2,
+      "day": 14,
+      "name": "コーリン",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130522?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 2,
+      "day": 14,
+      "name": "ヘレン",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130451?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 2,
+      "day": 15,
+      "name": "鏑木彗",
+      "work": "蒼穹のファフナー",
+      "source": "http://fafner-beyond.jp/character/",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20261118.pdf"
+    },
+    {
+      "month": 2,
       "day": 16,
       "name": "月詠調",
       "work": "戦姫絶唱シンフォギア"
+    },
+    {
+      "month": 2,
+      "day": 17,
+      "name": "溝口恭介",
+      "work": "蒼穹のファフナー",
+      "source": "http://fafner-beyond.jp/character/",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20261118.pdf"
     },
     {
       "month": 2,
@@ -338,6 +610,14 @@
     },
     {
       "month": 2,
+      "day": 19,
+      "name": "七瀬",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130871?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 2,
       "day": 20,
       "name": "ジェンティルドンナ",
       "work": "ウマ娘"
@@ -368,6 +648,22 @@
     },
     {
       "month": 2,
+      "day": 20,
+      "name": "エディ・ゴルド",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/eddy-gordo",
+      "machine_source": "https://yamasa-next.co.jp/slots"
+    },
+    {
+      "month": 2,
+      "day": 21,
+      "name": "エイラ・イルマタル・ユーティライネン",
+      "work": "ストライクウィッチーズ",
+      "source": "https://w-witch.jp/strike_witches-rtb/character/",
+      "machine_source": "https://www.oizumi.co.jp/machine/sw/index.html"
+    },
+    {
+      "month": 2,
       "day": 22,
       "name": "リツ",
       "work": "炎炎ノ消防隊"
@@ -383,6 +679,14 @@
       "day": 22,
       "name": "香月 ナナ",
       "work": "ゴッドイーター"
+    },
+    {
+      "month": 2,
+      "day": 22,
+      "name": "ヤーブ・スケルジ",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
     },
     {
       "month": 2,
@@ -419,6 +723,14 @@
       "day": 25,
       "name": "掘ちえ",
       "work": "東京喰種"
+    },
+    {
+      "month": 2,
+      "day": 25,
+      "name": "キース・エアロ・ウィンダミア",
+      "work": "マクロスΔ",
+      "source": "https://x.com/macrossD/status/1894220781271265774",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/tool/03/press_20210216.pdf"
     },
     {
       "month": 2,
@@ -470,6 +782,14 @@
     },
     {
       "month": 2,
+      "day": 28,
+      "name": "ペリーヌ・クロステルマン",
+      "work": "ストライクウィッチーズ",
+      "source": "https://w-witch.jp/strike_witches-rtb/character/",
+      "machine_source": "https://www.oizumi.co.jp/machine/sw/index.html"
+    },
+    {
+      "month": 2,
       "day": 29,
       "name": "カイン・ドレッセル",
       "work": "革命機ヴァルヴレイヴ"
@@ -481,10 +801,26 @@
       "work": "東京喰種"
     },
     {
+      "month": 2,
+      "day": 29,
+      "name": "徳川彦左衛門",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
       "month": 3,
       "day": 1,
       "name": "ムーンライトルナシー",
       "work": "ウマ娘"
+    },
+    {
+      "month": 3,
+      "day": 1,
+      "name": "春麗",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130247?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
     },
     {
       "month": 3,
@@ -497,6 +833,14 @@
       "day": 2,
       "name": "スキュラのイオ",
       "work": "聖闘士星矢"
+    },
+    {
+      "month": 3,
+      "day": 2,
+      "name": "ゴロバチョフ",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/100916?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
     },
     {
       "month": 3,
@@ -538,6 +882,54 @@
     },
     {
       "month": 3,
+      "day": 3,
+      "name": "早瀬未沙",
+      "work": "超時空要塞マクロス",
+      "source": "https://x.com/macrossD/status/1896395104447000799",
+      "machine_source": "https://www.sankyo-fever.jp/collection/348/"
+    },
+    {
+      "month": 3,
+      "day": 3,
+      "name": "水鏡美三香",
+      "work": "蒼穹のファフナー",
+      "source": "http://fafner-beyond.jp/character/",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20261118.pdf"
+    },
+    {
+      "month": 3,
+      "day": 3,
+      "name": "李紅蘭",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/1/",
+      "machine_source": "https://www.sammy.co.jp/japanese/news/2017/658.html"
+    },
+    {
+      "month": 3,
+      "day": 3,
+      "name": "美東美織",
+      "work": "青春ブタ野郎シリーズ",
+      "source": "https://ao-buta.com/santa/",
+      "machine_source": "https://www.heiwanet.co.jp/products/pachislot/ssb1/"
+    },
+    {
+      "month": 3,
+      "day": 3,
+      "name": "李",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/100883?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 3,
+      "day": 4,
+      "name": "沢村翔",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 3,
       "day": 5,
       "name": "アストンマーチャン",
       "work": "ウマ娘"
@@ -559,6 +951,14 @@
       "day": 5,
       "name": "ライスシャワー",
       "work": "ウマ娘"
+    },
+    {
+      "month": 3,
+      "day": 5,
+      "name": "レオ",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/leo",
+      "machine_source": "https://yamasa-next.co.jp/slots"
     },
     {
       "month": 3,
@@ -589,6 +989,14 @@
       "day": 6,
       "name": "乙女サクラ",
       "work": "リコリス・リコイル"
+    },
+    {
+      "month": 3,
+      "day": 6,
+      "name": "サブロー",
+      "work": "ゲッターマウスシリーズ",
+      "source": "https://x.com/UniSlotStreet/status/1367671206816677899",
+      "machine_source": "https://www.universal-777.com/product/slot/getter_2027/"
     },
     {
       "month": 3,
@@ -631,6 +1039,14 @@
       "day": 9,
       "name": "望月莞爾",
       "work": "東京リベンジャーズ"
+    },
+    {
+      "month": 3,
+      "day": 9,
+      "name": "弥生",
+      "work": "HANABIシリーズ",
+      "source": "https://x.com/UniSlotStreet/status/1368758373617868802",
+      "machine_source": "https://www.universal-777.com/product/slot/hanabi_2026/"
     },
     {
       "month": 3,
@@ -679,6 +1095,22 @@
       "day": 10,
       "name": "魚座のアフロディーテ",
       "work": "聖闘士星矢"
+    },
+    {
+      "month": 3,
+      "day": 10,
+      "name": "元",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/100884?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 3,
+      "day": 11,
+      "name": "ミーナ・ディートリンデ・ヴィルケ",
+      "work": "ストライクウィッチーズ",
+      "source": "https://w-witch.jp/strike_witches-rtb/character/",
+      "machine_source": "https://www.oizumi.co.jp/machine/sw/index.html"
     },
     {
       "month": 3,
@@ -784,6 +1216,14 @@
     },
     {
       "month": 3,
+      "day": 18,
+      "name": "扇要",
+      "work": "コードギアス 反逆のルルーシュ",
+      "source": "https://x.com/GEASSPROJECT/status/2033921298708275645",
+      "machine_source": "https://www.bandainamcosevens.co.jp/product/pachislot/%E3%82%B9%E3%83%9E%E3%82%B9%E3%83%AD-%E3%82%B3%E3%83%BC%E3%83%89%E3%82%AE%E3%82%A2%E3%82%B9-%E5%8F%8D%E9%80%86%E3%81%AE%E3%83%AB%E3%83%AB%E3%83%BC%E3%82%B7%E3%83%A5%EF%BC%8F%E5%BE%A9%E6%B4%BB%E3%81%AE/"
+    },
+    {
+      "month": 3,
       "day": 19,
       "name": "魚座のルゴニス",
       "work": "聖闘士星矢"
@@ -796,10 +1236,26 @@
     },
     {
       "month": 3,
+      "day": 19,
+      "name": "アベルト・デスラー",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 3,
       "day": 20,
       "name": "澤村・スペンサー・英梨々",
       "work": "冴えない彼女の育てかた",
       "source": "https://www.saenai.tv/1st/sp/character/"
+    },
+    {
+      "month": 3,
+      "day": 20,
+      "name": "ゲルトルート・バルクホルン",
+      "work": "ストライクウィッチーズ",
+      "source": "https://w-witch.jp/strike_witches-rtb/character/",
+      "machine_source": "https://www.oizumi.co.jp/machine/sw/index.html"
     },
     {
       "month": 3,
@@ -824,6 +1280,22 @@
       "day": 21,
       "name": "斑目獅音",
       "work": "東京リベンジャーズ"
+    },
+    {
+      "month": 3,
+      "day": 21,
+      "name": "結城友奈",
+      "work": "結城友奈は勇者である",
+      "source": "https://prtimes.jp/main/html/rd/p/000010267.000007006.html",
+      "machine_source": "https://www.daxel.co.jp/products/"
+    },
+    {
+      "month": 3,
+      "day": 21,
+      "name": "アレン・スナイダー",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130866?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
     },
     {
       "month": 3,
@@ -866,6 +1338,14 @@
       "day": 24,
       "name": "古間円児",
       "work": "東京喰種"
+    },
+    {
+      "month": 3,
+      "day": 24,
+      "name": "ジャン・レオ",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/3/",
+      "machine_source": "https://www.sammy.co.jp/japanese/products/pachislot/2012/"
     },
     {
       "month": 3,
@@ -972,6 +1452,14 @@
     },
     {
       "month": 3,
+      "day": 29,
+      "name": "春日野つくし",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/131106?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 3,
       "day": 30,
       "name": "綾波レイ/碇ユイ",
       "work": "エヴァンゲリオン"
@@ -987,6 +1475,14 @@
       "day": 30,
       "name": "青山操",
       "work": "大都技研"
+    },
+    {
+      "month": 3,
+      "day": 30,
+      "name": "岩見沢寧々",
+      "work": "青春ブタ野郎シリーズ",
+      "source": "https://ao-buta.com/dearfriend/",
+      "machine_source": "https://www.heiwanet.co.jp/products/pachislot/ssb1/"
     },
     {
       "month": 3,
@@ -1032,6 +1528,38 @@
     },
     {
       "month": 4,
+      "day": 1,
+      "name": "日野美羽",
+      "work": "蒼穹のファフナー",
+      "source": "http://fafner-beyond.jp/character/",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20261118.pdf"
+    },
+    {
+      "month": 4,
+      "day": 1,
+      "name": "クロヴィス・ラ・ブリタニア",
+      "work": "コードギアス 反逆のルルーシュ",
+      "source": "https://x.com/geass_game/status/2038994979561894154",
+      "machine_source": "https://www.bandainamcosevens.co.jp/product/pachislot/%E3%82%B9%E3%83%9E%E3%82%B9%E3%83%AD-%E3%82%B3%E3%83%BC%E3%83%89%E3%82%AE%E3%82%A2%E3%82%B9-%E5%8F%8D%E9%80%86%E3%81%AE%E3%83%AB%E3%83%AB%E3%83%BC%E3%82%B7%E3%83%A5%EF%BC%8F%E5%BE%A9%E6%B4%BB%E3%81%AE/"
+    },
+    {
+      "month": 4,
+      "day": 1,
+      "name": "米田一基",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/1/",
+      "machine_source": "https://www.sammy.co.jp/japanese/news/2017/658.html"
+    },
+    {
+      "month": 4,
+      "day": 1,
+      "name": "アレックス",
+      "work": "アレックスシリーズ",
+      "source": "https://x.com/UniSlotStreet/status/1377093297466830848",
+      "machine_source": "https://www.universal-777.com/product/slot/arexbright/"
+    },
+    {
+      "month": 4,
       "day": 2,
       "name": "セントライト",
       "work": "ウマ娘"
@@ -1059,6 +1587,14 @@
       "day": 3,
       "name": "ラッキーライラック",
       "work": "ウマ娘"
+    },
+    {
+      "month": 4,
+      "day": 3,
+      "name": "ポール・フェニックス",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/paul-phoenix",
+      "machine_source": "https://yamasa-next.co.jp/slots"
     },
     {
       "month": 4,
@@ -1098,6 +1634,22 @@
     },
     {
       "month": 4,
+      "day": 4,
+      "name": "山南修",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 4,
+      "day": 4,
+      "name": "桐島カンナ",
+      "work": "大工の源さんシリーズ",
+      "source": "https://x.com/sanyobussan/status/1510754020905811970",
+      "machine_source": "https://www.sanyobussan.co.jp/products/pk_daikunogensan_idaten_black/"
+    },
+    {
+      "month": 4,
       "day": 5,
       "name": "ナカヤマフェスタ",
       "work": "ウマ娘"
@@ -1107,6 +1659,14 @@
       "day": 5,
       "name": "フジマサーチ",
       "work": "ウマ娘"
+    },
+    {
+      "month": 4,
+      "day": 5,
+      "name": "ハヤテ",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130872?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
     },
     {
       "month": 4,
@@ -1147,6 +1707,22 @@
     },
     {
       "month": 4,
+      "day": 7,
+      "name": "ボーグ・コンファールト",
+      "work": "マクロスΔ",
+      "source": "https://x.com/macrossD/status/2041350249013236052",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/tool/03/press_20210216.pdf"
+    },
+    {
+      "month": 4,
+      "day": 7,
+      "name": "リン・シャオユウ",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/ling-xiaoyu",
+      "machine_source": "https://yamasa-next.co.jp/slots"
+    },
+    {
+      "month": 4,
       "day": 8,
       "name": "エイジ",
       "work": "ソードアート・オンライン"
@@ -1162,6 +1738,30 @@
       "day": 8,
       "name": "竹田ヒバリ",
       "work": "ゴッドイーター"
+    },
+    {
+      "month": 4,
+      "day": 8,
+      "name": "東郷美森",
+      "work": "結城友奈は勇者である",
+      "source": "https://www.kadokawa.co.jp/topics/7585/",
+      "machine_source": "https://www.daxel.co.jp/products/"
+    },
+    {
+      "month": 4,
+      "day": 8,
+      "name": "鷲尾須美",
+      "work": "結城友奈は勇者である",
+      "source": "https://www.kadokawa.co.jp/topics/7585/",
+      "machine_source": "https://www.daxel.co.jp/products/"
+    },
+    {
+      "month": 4,
+      "day": 8,
+      "name": "ローズ",
+      "work": "マジカルハロウィンシリーズ",
+      "source": "https://www.konami.com/amusement/psm/portal/magihallo/dl_wp_birthday2023.html",
+      "machine_source": "https://www.konami.com/amusement/psm/slot/magihallo-bt/"
     },
     {
       "month": 4,
@@ -1240,6 +1840,14 @@
       "day": 10,
       "name": "牧之原翔子",
       "work": "青春ブタ野郎シリーズ"
+    },
+    {
+      "month": 4,
+      "day": 10,
+      "name": "スティーブ・フォックス",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/steve-fox",
+      "machine_source": "https://yamasa-next.co.jp/slots"
     },
     {
       "month": 4,
@@ -1345,6 +1953,22 @@
     },
     {
       "month": 4,
+      "day": 14,
+      "name": "藤井かすみ",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/1/",
+      "machine_source": "https://www.sammy.co.jp/japanese/news/2017/658.html"
+    },
+    {
+      "month": 4,
+      "day": 14,
+      "name": "フェン・ウェイ",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/feng-wei",
+      "machine_source": "https://yamasa-next.co.jp/slots"
+    },
+    {
+      "month": 4,
       "day": 15,
       "name": "ダイイチルビー",
       "work": "ウマ娘"
@@ -1411,6 +2035,30 @@
     },
     {
       "month": 4,
+      "day": 18,
+      "name": "新見薫②",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 4,
+      "day": 18,
+      "name": "桐生美影",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 4,
+      "day": 18,
+      "name": "グリシーヌ・ブルーメール",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/3/",
+      "machine_source": "https://www.sammy.co.jp/japanese/products/pachislot/2012/"
+    },
+    {
+      "month": 4,
       "day": 19,
       "name": "ダンツフレーム",
       "work": "ウマ娘"
@@ -1441,6 +2089,22 @@
     },
     {
       "month": 4,
+      "day": 19,
+      "name": "マキナ・中島",
+      "work": "マクロスΔ",
+      "source": "https://x.com/macrossD/status/1383963561660059655",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/tool/03/press_20210216.pdf"
+    },
+    {
+      "month": 4,
+      "day": 19,
+      "name": "エーリカ・ハルトマン",
+      "work": "ストライクウィッチーズ",
+      "source": "https://w-witch.jp/strike_witches-rtb/character/",
+      "machine_source": "https://www.oizumi.co.jp/machine/sw/index.html"
+    },
+    {
+      "month": 4,
       "day": 20,
       "name": "トウカイテイオー",
       "work": "ウマ娘"
@@ -1463,6 +2127,14 @@
       "name": "マリー",
       "work": "ガールズ＆パンツァー",
       "source": "https://girls-und-panzer-finale.jp/goods/birthday-sweets-mary-20250328/"
+    },
+    {
+      "month": 4,
+      "day": 20,
+      "name": "西尾里奈",
+      "work": "蒼穹のファフナー",
+      "source": "http://fafner-beyond.jp/character/",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20261118.pdf"
     },
     {
       "month": 4,
@@ -1538,6 +2210,22 @@
     },
     {
       "month": 4,
+      "day": 26,
+      "name": "クマ",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/kuma",
+      "machine_source": "https://yamasa-next.co.jp/slots"
+    },
+    {
+      "month": 4,
+      "day": 27,
+      "name": "弥勒夕海子",
+      "work": "結城友奈は勇者である",
+      "source": "https://prtimes.jp/main/html/rd/p/000010476.000007006.html",
+      "machine_source": "https://www.daxel.co.jp/products/"
+    },
+    {
+      "month": 4,
       "day": 28,
       "name": "キングヘイロー",
       "work": "ウマ娘"
@@ -1587,6 +2275,14 @@
     },
     {
       "month": 4,
+      "day": 29,
+      "name": "吉光",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/yoshimitsu",
+      "machine_source": "https://yamasa-next.co.jp/slots"
+    },
+    {
+      "month": 4,
       "day": 30,
       "name": "ケフェウス星座のダイダロス",
       "work": "聖闘士星矢"
@@ -1596,6 +2292,14 @@
       "day": 30,
       "name": "東条ハナ",
       "work": "ウマ娘"
+    },
+    {
+      "month": 4,
+      "day": 30,
+      "name": "広川卯月",
+      "work": "青春ブタ野郎シリーズ",
+      "source": "https://ao-buta.com/santa/",
+      "machine_source": "https://www.heiwanet.co.jp/products/pachislot/ssb1/"
     },
     {
       "month": 5,
@@ -1614,6 +2318,22 @@
       "day": 1,
       "name": "阪本泉",
       "work": "東京リベンジャーズ"
+    },
+    {
+      "month": 5,
+      "day": 1,
+      "name": "犬吠埼風",
+      "work": "結城友奈は勇者である",
+      "source": "https://prtimes.jp/main/html/rd/p/000010503.000007006.html",
+      "machine_source": "https://www.daxel.co.jp/products/"
+    },
+    {
+      "month": 5,
+      "day": 1,
+      "name": "1000ちゃん",
+      "work": "1000ちゃんシリーズ",
+      "source": "https://1000chan.jp/news/news202105.html",
+      "machine_source": "https://1000chan.jp/taikenkai/index.html"
     },
     {
       "month": 5,
@@ -1722,6 +2442,30 @@
     },
     {
       "month": 5,
+      "day": 5,
+      "name": "土方竜",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 5,
+      "day": 5,
+      "name": "激",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/100872?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 5,
+      "day": 5,
+      "name": "百萬石嵐",
+      "work": "大工の源さんシリーズ",
+      "source": "https://x.com/sanyobussan/status/1521988040448741376",
+      "machine_source": "https://www.sanyobussan.co.jp/products/pk_daikunogensan_idaten_black/"
+    },
+    {
+      "month": 5,
       "day": 6,
       "name": "ツェリスカ",
       "work": "ソードアート・オンライン"
@@ -1770,6 +2514,14 @@
     },
     {
       "month": 5,
+      "day": 7,
+      "name": "春日井甲洋",
+      "work": "蒼穹のファフナー",
+      "source": "http://fafner-beyond.jp/character/",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20261118.pdf"
+    },
+    {
+      "month": 5,
       "day": 8,
       "name": "コパンダ",
       "work": "大都技研 番長"
@@ -1791,6 +2543,14 @@
       "day": 9,
       "name": "スイープトウショウ",
       "work": "ウマ娘"
+    },
+    {
+      "month": 5,
+      "day": 9,
+      "name": "楠芽吹",
+      "work": "結城友奈は勇者である",
+      "source": "https://prtimes.jp/main/html/rd/p/000010505.000007006.html",
+      "machine_source": "https://www.daxel.co.jp/products/"
     },
     {
       "month": 5,
@@ -1821,6 +2581,14 @@
       "day": 11,
       "name": "サクラチトセオー",
       "work": "ウマ娘"
+    },
+    {
+      "month": 5,
+      "day": 11,
+      "name": "セルゲイ・ドラグノフ",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/sergei-dragunov",
+      "machine_source": "https://yamasa-next.co.jp/slots"
     },
     {
       "month": 5,
@@ -1878,9 +2646,33 @@
     },
     {
       "month": 5,
+      "day": 15,
+      "name": "アレックス",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130740?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 5,
       "day": 16,
       "name": "虹河ゴウ",
       "work": "革命機ヴァルヴレイヴ"
+    },
+    {
+      "month": 5,
+      "day": 16,
+      "name": "オデュッセウス・ウ・ブリタニア",
+      "work": "コードギアス 反逆のルルーシュ",
+      "source": "https://x.com/GEASSPROJECT/status/1923030623758811283",
+      "machine_source": "https://www.bandainamcosevens.co.jp/product/pachislot/%E3%82%B9%E3%83%9E%E3%82%B9%E3%83%AD-%E3%82%B3%E3%83%BC%E3%83%89%E3%82%AE%E3%82%A2%E3%82%B9-%E5%8F%8D%E9%80%86%E3%81%AE%E3%83%AB%E3%83%AB%E3%83%BC%E3%82%B7%E3%83%A5%EF%BC%8F%E5%BE%A9%E6%B4%BB%E3%81%AE/"
+    },
+    {
+      "month": 5,
+      "day": 16,
+      "name": "リロイ・スミス",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/leroy-smith",
+      "machine_source": "https://yamasa-next.co.jp/slots"
     },
     {
       "month": 5,
@@ -1890,15 +2682,55 @@
     },
     {
       "month": 5,
+      "day": 17,
+      "name": "相原義一",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 5,
       "day": 18,
       "name": "リズベット",
       "work": "ソードアート・オンライン"
     },
     {
       "month": 5,
+      "day": 18,
+      "name": "キラ・ヤマト",
+      "work": "機動戦士ガンダムSEED",
+      "source": "https://www.sunrise-inc.co.jp/work/topics.php?id=21463",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20260610_2.pdf"
+    },
+    {
+      "month": 5,
+      "day": 18,
+      "name": "カガリ・ユラ・アスハ",
+      "work": "機動戦士ガンダムSEED",
+      "source": "https://www.sunrise-inc.co.jp/work/topics.php?id=21463",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20260610_2.pdf"
+    },
+    {
+      "month": 5,
       "day": 19,
       "name": "マルゼンスキー",
       "work": "ウマ娘"
+    },
+    {
+      "month": 5,
+      "day": 20,
+      "name": "榊原由里",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/1/",
+      "machine_source": "https://www.sammy.co.jp/japanese/news/2017/658.html"
+    },
+    {
+      "month": 5,
+      "day": 20,
+      "name": "レイコ",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130401?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
     },
     {
       "month": 5,
@@ -1926,6 +2758,14 @@
     },
     {
       "month": 5,
+      "day": 21,
+      "name": "クラウディオ・セラフィーノ",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/claudio-serafino",
+      "machine_source": "https://yamasa-next.co.jp/slots"
+    },
+    {
+      "month": 5,
       "day": 22,
       "name": "ベルノライト",
       "work": "ウマ娘"
@@ -1935,6 +2775,14 @@
       "day": 22,
       "name": "マチカネフクキタル",
       "work": "ウマ娘"
+    },
+    {
+      "month": 5,
+      "day": 22,
+      "name": "北大路花火",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/3/",
+      "machine_source": "https://www.sammy.co.jp/japanese/products/pachislot/2012/"
     },
     {
       "month": 5,
@@ -1953,6 +2801,14 @@
       "day": 23,
       "name": "古賀朋絵",
       "work": "青春ブタ野郎シリーズ"
+    },
+    {
+      "month": 5,
+      "day": 23,
+      "name": "永倉志織",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
     },
     {
       "month": 5,
@@ -1995,6 +2851,14 @@
       "day": 26,
       "name": "灰谷蘭",
       "work": "東京リベンジャーズ"
+    },
+    {
+      "month": 5,
+      "day": 26,
+      "name": "キング",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/king",
+      "machine_source": "https://yamasa-next.co.jp/slots"
     },
     {
       "month": 5,
@@ -2049,6 +2913,38 @@
       "day": 31,
       "name": "田中丸望元",
       "work": "東京喰種"
+    },
+    {
+      "month": 6,
+      "day": 1,
+      "name": "カノン・マルディーニ",
+      "work": "コードギアス 反逆のルルーシュ",
+      "source": "https://x.com/GEASSPROJECT/status/1928828821643366449",
+      "machine_source": "https://www.bandainamcosevens.co.jp/product/pachislot/%E3%82%B9%E3%83%9E%E3%82%B9%E3%83%AD-%E3%82%B3%E3%83%BC%E3%83%89%E3%82%AE%E3%82%A2%E3%82%B9-%E5%8F%8D%E9%80%86%E3%81%AE%E3%83%AB%E3%83%AB%E3%83%BC%E3%82%B7%E3%83%A5%EF%BC%8F%E5%BE%A9%E6%B4%BB%E3%81%AE/"
+    },
+    {
+      "month": 6,
+      "day": 1,
+      "name": "メル・レゾン",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/3/",
+      "machine_source": "https://www.sammy.co.jp/japanese/products/pachislot/2012/"
+    },
+    {
+      "month": 6,
+      "day": 1,
+      "name": "ザンギエフ",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130248?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 6,
+      "day": 2,
+      "name": "真壁史彦",
+      "work": "蒼穹のファフナー",
+      "source": "http://fafner-beyond.jp/character/",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20261118.pdf"
     },
     {
       "month": 6,
@@ -2125,6 +3021,54 @@
     },
     {
       "month": 6,
+      "day": 6,
+      "name": "姫路紗良",
+      "work": "青春ブタ野郎シリーズ",
+      "source": "https://ao-buta.com/santa/",
+      "machine_source": "https://www.heiwanet.co.jp/products/pachislot/ssb1/"
+    },
+    {
+      "month": 6,
+      "day": 6,
+      "name": "ジャック-8",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/jack-8",
+      "machine_source": "https://yamasa-next.co.jp/slots"
+    },
+    {
+      "month": 6,
+      "day": 6,
+      "name": "銅昴",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/100910?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 6,
+      "day": 6,
+      "name": "一条凪",
+      "work": "大工の源さんシリーズ",
+      "source": "https://x.com/sanyobussan/status/1401343082088603648",
+      "machine_source": "https://www.sanyobussan.co.jp/products/pk_daikunogensan_idaten/"
+    },
+    {
+      "month": 6,
+      "day": 6,
+      "name": "田村源六",
+      "work": "大工の源さんシリーズ",
+      "source": "https://x.com/sanyobussan/status/1401343330307346437",
+      "machine_source": "https://www.sanyobussan.co.jp/products/pk_daikunogensan_idaten/"
+    },
+    {
+      "month": 6,
+      "day": 6,
+      "name": "夢夢ちゃん",
+      "work": "SANKYO パワフルシリーズ",
+      "source": "https://www.sankyo-fever.jp/research/71/",
+      "machine_source": "https://www.sankyo-fever.jp/collection/520/"
+    },
+    {
+      "month": 6,
       "day": 8,
       "name": "ムーンドギー",
       "work": "交響詩篇エウレカセブン"
@@ -2134,6 +3078,22 @@
       "day": 8,
       "name": "鈴屋什造",
       "work": "東京喰種"
+    },
+    {
+      "month": 6,
+      "day": 8,
+      "name": "カナメ・バッカニア",
+      "work": "マクロスΔ",
+      "source": "https://x.com/macrossD/status/1931546728320446766",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/tool/03/press_20210216.pdf"
+    },
+    {
+      "month": 6,
+      "day": 8,
+      "name": "ブライアン・フューリー",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/bryan-fury",
+      "machine_source": "https://yamasa-next.co.jp/slots"
     },
     {
       "month": 6,
@@ -2152,6 +3112,30 @@
       "day": 10,
       "name": "橘サクヤ",
       "work": "ゴッドイーター"
+    },
+    {
+      "month": 6,
+      "day": 10,
+      "name": "ジェラルド・ゴルビー",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/131582?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 6,
+      "day": 10,
+      "name": "アリス",
+      "work": "マジカルハロウィンシリーズ",
+      "source": "https://www.konami.com/amusement/psm/portal/magihallo/dl_wp_birthday2023.html",
+      "machine_source": "https://www.konami.com/amusement/psm/slot/magihallo-bt/"
+    },
+    {
+      "month": 6,
+      "day": 11,
+      "name": "リネット・ビショップ",
+      "work": "ストライクウィッチーズ",
+      "source": "https://w-witch.jp/strike_witches-rtb/character/",
+      "machine_source": "https://www.oizumi.co.jp/machine/sw/index.html"
     },
     {
       "month": 6,
@@ -2179,6 +3163,14 @@
     },
     {
       "month": 6,
+      "day": 13,
+      "name": "山本玲",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 6,
       "day": 14,
       "name": "ジョーカー",
       "work": "炎炎ノ消防隊"
@@ -2188,6 +3180,14 @@
       "day": 14,
       "name": "星野 ウララ",
       "work": "ゴッドイーター"
+    },
+    {
+      "month": 6,
+      "day": 14,
+      "name": "怪堂天音",
+      "work": "やじきた道中記シリーズ",
+      "source": "https://x.com/UniSlotStreet/status/1403909998292439042",
+      "machine_source": "https://www.universal-777.com/product/slot/yajikita_mairu/"
     },
     {
       "month": 6,
@@ -2206,6 +3206,14 @@
       "day": 19,
       "name": "カーミラ",
       "work": "Re:ゼロから始める異世界生活"
+    },
+    {
+      "month": 6,
+      "day": 19,
+      "name": "マリア・タチバナ",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/1/",
+      "machine_source": "https://www.sammy.co.jp/japanese/news/2017/658.html"
     },
     {
       "month": 6,
@@ -2293,6 +3301,22 @@
       "work": "革命機ヴァルヴレイヴ"
     },
     {
+      "month": 6,
+      "day": 30,
+      "name": "加藤真琴",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 6,
+      "day": 30,
+      "name": "アズセナ",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/azucena-milagros-ortiz-castillo",
+      "machine_source": "https://yamasa-next.co.jp/slots"
+    },
+    {
       "month": 7,
       "day": 1,
       "name": "柴崎宏壱",
@@ -2313,9 +3337,33 @@
     },
     {
       "month": 7,
+      "day": 1,
+      "name": "まこと",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/114497?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 7,
+      "day": 1,
+      "name": "シャオメイ",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/131118?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 7,
       "day": 2,
       "name": "ティーゼ・シュトリーネン",
       "work": "ソードアート・オンライン"
+    },
+    {
+      "month": 7,
+      "day": 2,
+      "name": "サガット",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/100886?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
     },
     {
       "month": 7,
@@ -2328,6 +3376,14 @@
       "day": 4,
       "name": "霧嶋絢都",
       "work": "東京喰種"
+    },
+    {
+      "month": 7,
+      "day": 5,
+      "name": "アイリス",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/1/",
+      "machine_source": "https://www.sammy.co.jp/japanese/news/2017/658.html"
     },
     {
       "month": 7,
@@ -2376,6 +3432,62 @@
       "day": 7,
       "name": "戦場ヶ原ひたぎ",
       "work": "化物語シリーズ"
+    },
+    {
+      "month": 7,
+      "day": 7,
+      "name": "古代進",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 7,
+      "day": 7,
+      "name": "藤森水都",
+      "work": "結城友奈は勇者である",
+      "source": "https://prtimes.jp/main/html/rd/p/000000106.000053906.html",
+      "machine_source": "https://www.daxel.co.jp/products/"
+    },
+    {
+      "month": 7,
+      "day": 7,
+      "name": "ソレッタ・織姫",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/2/",
+      "machine_source": "https://www.sammy.co.jp/japanese/news/2017/658.html"
+    },
+    {
+      "month": 7,
+      "day": 7,
+      "name": "刃渡ミカ",
+      "work": "大工の源さんシリーズ",
+      "source": "https://x.com/sanyobussan/status/1412546906438258698",
+      "machine_source": "https://www.sanyobussan.co.jp/products/pk_daikunogensan_idaten/"
+    },
+    {
+      "month": 7,
+      "day": 7,
+      "name": "十文字颯",
+      "work": "大工の源さんシリーズ",
+      "source": "https://x.com/sanyobussan/status/1412547155038859265",
+      "machine_source": "https://www.sanyobussan.co.jp/products/pk_daikunogensan_idaten/"
+    },
+    {
+      "month": 7,
+      "day": 7,
+      "name": "なつき",
+      "work": "清流物語シリーズ",
+      "source": "https://x.com/sanyobussan/status/1544818483938017281",
+      "machine_source": "https://www.sanyobussan.co.jp/products/pk_seiryu4/"
+    },
+    {
+      "month": 7,
+      "day": 7,
+      "name": "ナナちゃん",
+      "work": "SANKYO パワフルシリーズ",
+      "source": "https://www.sankyo-fever.jp/research/71/",
+      "machine_source": "https://www.sankyo-fever.jp/research/71/"
     },
     {
       "month": 7,
@@ -2428,9 +3540,33 @@
     },
     {
       "month": 7,
+      "day": 11,
+      "name": "シャリオ",
+      "work": "コードギアス 反逆のルルーシュ",
+      "source": "https://x.com/geass_game/status/1943324343276310805",
+      "machine_source": "https://www.bandainamcosevens.co.jp/product/pachislot/%E3%82%B9%E3%83%9E%E3%82%B9%E3%83%AD-%E3%82%B3%E3%83%BC%E3%83%89%E3%82%AE%E3%82%A2%E3%82%B9-%E5%8F%8D%E9%80%86%E3%81%AE%E3%83%AB%E3%83%AB%E3%83%BC%E3%82%B7%E3%83%A5%EF%BC%8F%E5%BE%A9%E6%B4%BB%E3%81%AE/"
+    },
+    {
+      "month": 7,
+      "day": 11,
+      "name": "レイヴン",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/raven",
+      "machine_source": "https://yamasa-next.co.jp/slots"
+    },
+    {
+      "month": 7,
       "day": 13,
       "name": "ミカ",
       "work": "リコリス・リコイル"
+    },
+    {
+      "month": 7,
+      "day": 13,
+      "name": "サム",
+      "work": "海物語シリーズ",
+      "source": "https://x.com/sanyobussan/status/1414721236202971136",
+      "machine_source": "https://www.sanyobussan.co.jp/products/pk_bigsea5/"
     },
     {
       "month": 7,
@@ -2446,6 +3582,14 @@
     },
     {
       "month": 7,
+      "day": 15,
+      "name": "ファラン",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/hwoarang",
+      "machine_source": "https://yamasa-next.co.jp/slots"
+    },
+    {
+      "month": 7,
       "day": 16,
       "name": "ジュリウス・ヴィスコンティ",
       "work": "ゴッドイーター"
@@ -2458,9 +3602,65 @@
     },
     {
       "month": 7,
+      "day": 20,
+      "name": "太田健二郎",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 7,
+      "day": 20,
+      "name": "リヴァル・カルデモンド",
+      "work": "コードギアス 反逆のルルーシュ",
+      "source": "https://x.com/GEASSPROJECT/status/1946585830551593121",
+      "machine_source": "https://www.bandainamcosevens.co.jp/product/pachislot/%E3%82%B9%E3%83%9E%E3%82%B9%E3%83%AD-%E3%82%B3%E3%83%BC%E3%83%89%E3%82%AE%E3%82%A2%E3%82%B9-%E5%8F%8D%E9%80%86%E3%81%AE%E3%83%AB%E3%83%AB%E3%83%BC%E3%82%B7%E3%83%A5%EF%BC%8F%E5%BE%A9%E6%B4%BB%E3%81%AE/"
+    },
+    {
+      "month": 7,
+      "day": 20,
+      "name": "古波蔵棗",
+      "work": "結城友奈は勇者である",
+      "source": "https://prtimes.jp/main/html/rd/p/000000112.000053906.html",
+      "machine_source": "https://www.daxel.co.jp/products/"
+    },
+    {
+      "month": 7,
+      "day": 20,
+      "name": "ワリン",
+      "work": "海物語シリーズ",
+      "source": "https://x.com/sanyobussan/status/1946714168310272008",
+      "machine_source": "https://www.sanyobussan.co.jp/products/pk_bigsea5/"
+    },
+    {
+      "month": 7,
+      "day": 21,
+      "name": "リュウ",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130242?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 7,
       "day": 22,
       "name": "楠 リッカ",
       "work": "ゴッドイーター"
+    },
+    {
+      "month": 7,
+      "day": 22,
+      "name": "加賀城雀",
+      "work": "結城友奈は勇者である",
+      "source": "https://prtimes.jp/main/html/rd/p/000000113.000053906.html",
+      "machine_source": "https://www.daxel.co.jp/products/"
+    },
+    {
+      "month": 7,
+      "day": 23,
+      "name": "レイナ・プラウラー",
+      "work": "マクロスΔ",
+      "source": "https://x.com/macrossD/status/1815582618479440034",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/tool/03/press_20210216.pdf"
     },
     {
       "month": 7,
@@ -2489,6 +3689,14 @@
     },
     {
       "month": 7,
+      "day": 25,
+      "name": "ニーナ・ウィリアムズ",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/nina-williams",
+      "machine_source": "https://yamasa-next.co.jp/slots"
+    },
+    {
+      "month": 7,
       "day": 27,
       "name": "早乙女アルト",
       "work": "マクロスF",
@@ -2502,6 +3710,22 @@
     },
     {
       "month": 7,
+      "day": 28,
+      "name": "南部康雄",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 7,
+      "day": 28,
+      "name": "真宮寺さくら",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/1/",
+      "machine_source": "https://www.sammy.co.jp/japanese/news/2017/658.html"
+    },
+    {
+      "month": 7,
       "day": 29,
       "name": "ユナ",
       "work": "ソードアート・オンライン"
@@ -2511,6 +3735,22 @@
       "day": 29,
       "name": "ヨハネス・フォン・シックザール",
       "work": "ゴッドイーター"
+    },
+    {
+      "month": 7,
+      "day": 29,
+      "name": "トム",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/100908?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 7,
+      "day": 31,
+      "name": "藤枝あやめ",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/1/",
+      "machine_source": "https://www.sammy.co.jp/japanese/news/2017/658.html"
     },
     {
       "month": 8,
@@ -2539,9 +3779,25 @@
     },
     {
       "month": 8,
+      "day": 1,
+      "name": "マリン",
+      "work": "海物語シリーズ",
+      "source": "https://prtimes.jp/main/html/rd/p/000000034.000048010.html",
+      "machine_source": "https://www.sanyobussan.co.jp/products/pk_bigsea5/"
+    },
+    {
+      "month": 8,
       "day": 2,
       "name": "井ノ上たきな",
       "work": "リコリス・リコイル"
+    },
+    {
+      "month": 8,
+      "day": 2,
+      "name": "ジェレミア・ゴットバルト",
+      "work": "コードギアス 反逆のルルーシュ",
+      "source": "https://x.com/geass_game/status/1951296869818409242",
+      "machine_source": "https://www.bandainamcosevens.co.jp/product/pachislot/%E3%82%B9%E3%83%9E%E3%82%B9%E3%83%AD-%E3%82%B3%E3%83%BC%E3%83%89%E3%82%AE%E3%82%A2%E3%82%B9-%E5%8F%8D%E9%80%86%E3%81%AE%E3%83%AB%E3%83%AB%E3%83%BC%E3%82%B7%E3%83%A5%EF%BC%8F%E5%BE%A9%E6%B4%BB%E3%81%AE/"
     },
     {
       "month": 8,
@@ -2572,6 +3828,14 @@
       "day": 4,
       "name": "濱田忠臣",
       "work": "東京リベンジャーズ"
+    },
+    {
+      "month": 8,
+      "day": 5,
+      "name": "風間仁",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/jin-kazama",
+      "machine_source": "https://yamasa-next.co.jp/slots"
     },
     {
       "month": 8,
@@ -2611,6 +3875,38 @@
     },
     {
       "month": 8,
+      "day": 8,
+      "name": "リー・チャオラン",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/lee-chaolan",
+      "machine_source": "https://yamasa-next.co.jp/slots"
+    },
+    {
+      "month": 8,
+      "day": 8,
+      "name": "ウリン",
+      "work": "海物語シリーズ",
+      "source": "https://x.com/sanyobussan/status/1424143320213647362",
+      "machine_source": "https://www.sanyobussan.co.jp/products/pk_bigsea5/"
+    },
+    {
+      "month": 8,
+      "day": 8,
+      "name": "鬼頭大龍",
+      "work": "大工の源さんシリーズ",
+      "source": "https://x.com/sanyobussan/status/1424143566822064128",
+      "machine_source": "https://www.sanyobussan.co.jp/products/pk_daikunogensan_idaten/"
+    },
+    {
+      "month": 8,
+      "day": 8,
+      "name": "八波弾",
+      "work": "大工の源さんシリーズ",
+      "source": "https://x.com/sanyobussan/status/1424143818408988673",
+      "machine_source": "https://www.sanyobussan.co.jp/products/pk_daikunogensan_idaten/"
+    },
+    {
+      "month": 8,
       "day": 9,
       "name": "木山春生",
       "work": "とあるシリーズ"
@@ -2620,6 +3916,22 @@
       "day": 10,
       "name": "レオナルド・バーンズ",
       "work": "炎炎ノ消防隊"
+    },
+    {
+      "month": 8,
+      "day": 10,
+      "name": "御門零央",
+      "work": "蒼穹のファフナー",
+      "source": "http://fafner-beyond.jp/character/",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20261118.pdf"
+    },
+    {
+      "month": 8,
+      "day": 10,
+      "name": "ディビッド",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130230?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
     },
     {
       "month": 8,
@@ -2635,9 +3947,25 @@
     },
     {
       "month": 8,
+      "day": 11,
+      "name": "赤城郁実",
+      "work": "青春ブタ野郎シリーズ",
+      "source": "https://ao-buta.com/santa/",
+      "machine_source": "https://www.heiwanet.co.jp/products/pachislot/ssb1/"
+    },
+    {
+      "month": 8,
       "day": 12,
       "name": "巴ユミツ",
       "work": "東京喰種"
+    },
+    {
+      "month": 8,
+      "day": 12,
+      "name": "ガイ",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/112553?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
     },
     {
       "month": 8,
@@ -2647,9 +3975,33 @@
     },
     {
       "month": 8,
+      "day": 14,
+      "name": "南野カナ",
+      "work": "沖ドキ！シリーズ",
+      "source": "https://x.com/UniSlotStreet/status/1426015658391785474",
+      "machine_source": "https://www.universal-777.com/product/slot/okidoki_duo_encore/"
+    },
+    {
+      "month": 8,
       "day": 15,
       "name": "鳳凰星座の一輝",
       "work": "聖闘士星矢"
+    },
+    {
+      "month": 8,
+      "day": 15,
+      "name": "島大介",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 8,
+      "day": 15,
+      "name": "エリカ・フォンティーヌ",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/3/",
+      "machine_source": "https://www.sammy.co.jp/japanese/products/pachislot/2012/"
     },
     {
       "month": 8,
@@ -2665,6 +4017,14 @@
     },
     {
       "month": 8,
+      "day": 17,
+      "name": "美雲・ギンヌメール",
+      "work": "マクロスΔ",
+      "source": "https://x.com/macrossD/status/1692010482637701134",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/tool/03/press_20210216.pdf"
+    },
+    {
+      "month": 8,
       "day": 18,
       "name": "雨宮 ツバキ",
       "work": "ゴッドイーター"
@@ -2674,6 +4034,30 @@
       "day": 18,
       "name": "鰍",
       "work": "甲鉄城のカバネリ"
+    },
+    {
+      "month": 8,
+      "day": 18,
+      "name": "宮藤芳佳",
+      "work": "ストライクウィッチーズ",
+      "source": "https://w-witch.jp/strike_witches-rtb/character/",
+      "machine_source": "https://www.oizumi.co.jp/machine/sw/index.html"
+    },
+    {
+      "month": 8,
+      "day": 18,
+      "name": "服部静夏",
+      "work": "ストライクウィッチーズ",
+      "source": "https://w-witch.jp/strike_witches-rtb/character/",
+      "machine_source": "https://www.oizumi.co.jp/machine/sw/index.html"
+    },
+    {
+      "month": 8,
+      "day": 18,
+      "name": "サーニャ・V・リトヴャク",
+      "work": "ストライクウィッチーズ",
+      "source": "https://w-witch.jp/strike_witches-rtb/character/",
+      "machine_source": "https://www.oizumi.co.jp/machine/sw/index.html"
     },
     {
       "month": 8,
@@ -2719,6 +4103,14 @@
     },
     {
       "month": 8,
+      "day": 22,
+      "name": "バーディー",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/100881?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 8,
       "day": 23,
       "name": "半井恵仁",
       "work": "東京喰種"
@@ -2737,15 +4129,55 @@
     },
     {
       "month": 8,
+      "day": 26,
+      "name": "加藤三郎",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 8,
+      "day": 26,
+      "name": "坂本美緒",
+      "work": "ストライクウィッチーズ",
+      "source": "https://w-witch.jp/strike_witches-rtb/character/",
+      "machine_source": "https://www.oizumi.co.jp/machine/sw/index.html"
+    },
+    {
+      "month": 8,
+      "day": 27,
+      "name": "ニーナ・アインシュタイン",
+      "work": "コードギアス 反逆のルルーシュ",
+      "source": "https://x.com/geass_game/status/1960356571621322843",
+      "machine_source": "https://www.bandainamcosevens.co.jp/product/pachislot/%E3%82%B9%E3%83%9E%E3%82%B9%E3%83%AD-%E3%82%B3%E3%83%BC%E3%83%89%E3%82%AE%E3%82%A2%E3%82%B9-%E5%8F%8D%E9%80%86%E3%81%AE%E3%83%AB%E3%83%AB%E3%83%BC%E3%82%B7%E3%83%A5%EF%BC%8F%E5%BE%A9%E6%B4%BB%E3%81%AE/"
+    },
+    {
+      "month": 8,
       "day": 28,
       "name": "ソーマ・シックザール",
       "work": "ゴッドイーター"
     },
     {
       "month": 8,
+      "day": 28,
+      "name": "源柳斎 真紀",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/112552?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 8,
       "day": 30,
       "name": "黒川イザナ",
       "work": "東京リベンジャーズ"
+    },
+    {
+      "month": 8,
+      "day": 30,
+      "name": "乃木園子",
+      "work": "結城友奈は勇者である",
+      "source": "https://group.kadokawa.co.jp/information/promotional_topics/article-5709.html",
+      "machine_source": "https://www.daxel.co.jp/products/"
     },
     {
       "month": 9,
@@ -2774,9 +4206,25 @@
     },
     {
       "month": 9,
+      "day": 1,
+      "name": "シン・アスカ",
+      "work": "機動戦士ガンダムSEED",
+      "source": "https://x.com/t_features/status/1830153638465167738",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20260610_2.pdf"
+    },
+    {
+      "month": 9,
       "day": 2,
       "name": "クレア",
       "work": "大都技研"
+    },
+    {
+      "month": 9,
+      "day": 3,
+      "name": "エド",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130188?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
     },
     {
       "month": 9,
@@ -2804,6 +4252,14 @@
     },
     {
       "month": 9,
+      "day": 4,
+      "name": "バイソン",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130743?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 9,
       "day": 6,
       "name": "フルフー",
       "work": "Re:ゼロから始める異世界生活"
@@ -2828,9 +4284,25 @@
     },
     {
       "month": 9,
+      "day": 6,
+      "name": "ノワール",
+      "work": "マジカルハロウィンシリーズ",
+      "source": "https://www.konami.com/amusement/psm/portal/magihallo/dl_wp_birthday2023.html",
+      "machine_source": "https://www.konami.com/amusement/psm/slot/magihallo-bt/"
+    },
+    {
+      "month": 9,
       "day": 7,
       "name": "プリシラ・バーリエル",
       "work": "Re:ゼロから始める異世界生活"
+    },
+    {
+      "month": 9,
+      "day": 7,
+      "name": "桐島カンナ",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/1/",
+      "machine_source": "https://www.sammy.co.jp/japanese/news/2017/658.html"
     },
     {
       "month": 9,
@@ -2852,9 +4324,41 @@
     },
     {
       "month": 9,
+      "day": 9,
+      "name": "山崎奨",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 9,
+      "day": 9,
+      "name": "ヤン",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/112575?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 9,
+      "day": 9,
+      "name": "ユン",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/112574?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 9,
       "day": 10,
       "name": "滝澤政道",
       "work": "東京喰種"
+    },
+    {
+      "month": 9,
+      "day": 10,
+      "name": "マーシャル・ロウ",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/marshall-law",
+      "machine_source": "https://yamasa-next.co.jp/slots"
     },
     {
       "month": 9,
@@ -2885,6 +4389,14 @@
       "day": 13,
       "name": "立花響",
       "work": "戦姫絶唱シンフォギア"
+    },
+    {
+      "month": 9,
+      "day": 14,
+      "name": "パトリシア",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/100909?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
     },
     {
       "month": 9,
@@ -2919,6 +4431,22 @@
     },
     {
       "month": 9,
+      "day": 17,
+      "name": "ドロテア・エルンスト",
+      "work": "コードギアス 反逆のルルーシュ",
+      "source": "https://x.com/GEASSPROJECT/status/1967966715972923603",
+      "machine_source": "https://www.bandainamcosevens.co.jp/product/pachislot/%E3%82%B9%E3%83%9E%E3%82%B9%E3%83%AD-%E3%82%B3%E3%83%BC%E3%83%89%E3%82%AE%E3%82%A2%E3%82%B9-%E5%8F%8D%E9%80%86%E3%81%AE%E3%83%AB%E3%83%AB%E3%83%BC%E3%82%B7%E3%83%A5%EF%BC%8F%E5%BE%A9%E6%B4%BB%E3%81%AE/"
+    },
+    {
+      "month": 9,
+      "day": 18,
+      "name": "風間準",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/jun-kazama",
+      "machine_source": "https://yamasa-next.co.jp/slots"
+    },
+    {
+      "month": 9,
       "day": 19,
       "name": "エラズリープライド",
       "work": "ウマ娘"
@@ -2946,6 +4474,22 @@
       "day": 19,
       "name": "檮原龍子",
       "work": "ウマ娘"
+    },
+    {
+      "month": 9,
+      "day": 21,
+      "name": "ハヤテ・インメルマン",
+      "work": "マクロスΔ",
+      "source": "https://x.com/macrossD/status/1307876879085387778",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/tool/03/press_20210216.pdf"
+    },
+    {
+      "month": 9,
+      "day": 21,
+      "name": "真壁一騎",
+      "work": "蒼穹のファフナー",
+      "source": "https://fafner.jp/20th/20240921/",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20261118.pdf"
     },
     {
       "month": 9,
@@ -2987,6 +4531,22 @@
     },
     {
       "month": 9,
+      "day": 23,
+      "name": "星名透",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 9,
+      "day": 23,
+      "name": "ほくと",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130869?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 9,
       "day": 24,
       "name": "春川 フキ",
       "work": "リコリス・リコイル"
@@ -2996,6 +4556,14 @@
       "day": 24,
       "name": "来栖",
       "work": "甲鉄城のカバネリ"
+    },
+    {
+      "month": 9,
+      "day": 27,
+      "name": "ラース・アレクサンダーソン",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/lars-alexandersson",
+      "machine_source": "https://yamasa-next.co.jp/slots"
     },
     {
       "month": 9,
@@ -3038,6 +4606,14 @@
       "day": 1,
       "name": "西野貴未",
       "work": "東京喰種"
+    },
+    {
+      "month": 10,
+      "day": 1,
+      "name": "佐渡酒造",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
     },
     {
       "month": 10,
@@ -3119,6 +4695,30 @@
     },
     {
       "month": 10,
+      "day": 10,
+      "name": "リン・ミンメイ",
+      "work": "超時空要塞マクロス",
+      "source": "https://x.com/macrossD/status/1182155947436736519",
+      "machine_source": "https://www.sankyo-fever.jp/collection/348/"
+    },
+    {
+      "month": 10,
+      "day": 10,
+      "name": "コクリコ",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/3/",
+      "machine_source": "https://www.sammy.co.jp/japanese/products/pachislot/2012/"
+    },
+    {
+      "month": 10,
+      "day": 10,
+      "name": "田村源三",
+      "work": "大工の源さんシリーズ",
+      "source": "https://x.com/sanyobussan/status/1446973750369521666",
+      "machine_source": "https://www.sanyobussan.co.jp/products/pk_daikunogensan_idaten/"
+    },
+    {
+      "month": 10,
       "day": 11,
       "name": "リオ・ロリンズ・タチバナ",
       "work": "Rioシリーズ"
@@ -3140,6 +4740,22 @@
       "day": 12,
       "name": "雨宮リンドウ",
       "work": "ゴッドイーター"
+    },
+    {
+      "month": 10,
+      "day": 12,
+      "name": "ヴルカーノ・ロッソ",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/131096?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 10,
+      "day": 13,
+      "name": "麗奈",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/reina",
+      "machine_source": "https://yamasa-next.co.jp/slots"
     },
     {
       "month": 10,
@@ -3167,6 +4783,14 @@
     },
     {
       "month": 10,
+      "day": 16,
+      "name": "リーフェン",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130229?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 10,
       "day": 17,
       "name": "神無月咲枝",
       "work": "ツインエンジェルシリーズ"
@@ -3176,6 +4800,14 @@
       "day": 18,
       "name": "乾青宗",
       "work": "東京リベンジャーズ"
+    },
+    {
+      "month": 10,
+      "day": 19,
+      "name": "篠原弘樹",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
     },
     {
       "month": 10,
@@ -3200,6 +4832,14 @@
       "day": 21,
       "name": "エイブラハム・ガドリン",
       "work": "ゴッドイーター"
+    },
+    {
+      "month": 10,
+      "day": 21,
+      "name": "藤枝かえで",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/2/",
+      "machine_source": "https://www.sammy.co.jp/japanese/news/2017/658.html"
     },
     {
       "month": 10,
@@ -3229,6 +4869,14 @@
     },
     {
       "month": 10,
+      "day": 25,
+      "name": "グラン・マ",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/3/",
+      "machine_source": "https://www.sammy.co.jp/japanese/products/pachislot/2012/"
+    },
+    {
+      "month": 10,
       "day": 27,
       "name": "半間修二",
       "work": "東京リベンジャーズ"
@@ -3238,6 +4886,14 @@
       "day": 28,
       "name": "神無月美佐枝",
       "work": "ツインエンジェルシリーズ"
+    },
+    {
+      "month": 10,
+      "day": 28,
+      "name": "パンダ",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/panda",
+      "machine_source": "https://yamasa-next.co.jp/slots"
     },
     {
       "month": 10,
@@ -3253,6 +4909,14 @@
     },
     {
       "month": 10,
+      "day": 29,
+      "name": "アスラン・ザラ",
+      "work": "機動戦士ガンダムSEED",
+      "source": "https://www.sunrise-inc.co.jp/work/topics.php?id=20201",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20260610_2.pdf"
+    },
+    {
+      "month": 10,
       "day": 30,
       "name": "天猛星ワイバーンのラダマンティス",
       "work": "聖闘士星矢"
@@ -3265,9 +4929,25 @@
     },
     {
       "month": 11,
+      "day": 1,
+      "name": "ラブ",
+      "work": "わんわんパラダイスシリーズ",
+      "source": "https://x.com/sanyobussan/status/1454953833075982342",
+      "machine_source": "https://www.sanyobussan.co.jp/products/pk_wanpara_okawari/sp/love/"
+    },
+    {
+      "month": 11,
       "day": 2,
       "name": "ニコ",
       "work": "東京喰種"
+    },
+    {
+      "month": 11,
+      "day": 2,
+      "name": "三島一八",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/kazuya-mishima",
+      "machine_source": "https://yamasa-next.co.jp/slots"
     },
     {
       "month": 11,
@@ -3289,9 +4969,41 @@
     },
     {
       "month": 11,
+      "day": 3,
+      "name": "フレイア・ヴィオン",
+      "work": "マクロスΔ",
+      "source": "https://x.com/macrossD/status/1852908565700214971",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/tool/03/press_20210216.pdf"
+    },
+    {
+      "month": 11,
+      "day": 3,
+      "name": "新見薫①",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 11,
       "day": 4,
       "name": "草刈ミザ",
       "work": "東京喰種"
+    },
+    {
+      "month": 11,
+      "day": 4,
+      "name": "アムロ・レイ",
+      "work": "機動戦士ガンダム",
+      "source": "https://www.gundam-base.net/news/82452.html",
+      "machine_source": "https://www.bandainamcosevens.co.jp/product/pachinko/p%E3%83%95%E3%82%A3%E3%83%BC%E3%83%90%E3%83%BC%E6%A9%9F%E5%8B%95%E6%88%A6%E5%A3%AB%E3%82%AC%E3%83%B3%E3%83%80%E3%83%A0%E9%80%86%E8%A5%B2%E3%81%AE%E3%82%B7%E3%83%A3%E3%82%A2/"
+    },
+    {
+      "month": 11,
+      "day": 4,
+      "name": "一条輝",
+      "work": "超時空要塞マクロス",
+      "source": "https://x.com/macrossD/status/1853270956632080865",
+      "machine_source": "https://www.sankyo-fever.jp/collection/348/"
     },
     {
       "month": 11,
@@ -3319,9 +5031,33 @@
     },
     {
       "month": 11,
+      "day": 5,
+      "name": "クラウス・キーマン",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 11,
+      "day": 5,
+      "name": "アベル",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/100915?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 11,
       "day": 6,
       "name": "ストレア",
       "work": "ソードアート・オンライン"
+    },
+    {
+      "month": 11,
+      "day": 6,
+      "name": "ジャムちゃん",
+      "work": "SANKYO パワフルシリーズ",
+      "source": "https://www.sankyo-fever.jp/research/71/",
+      "machine_source": "https://www.sankyo-fever.jp/research/56/"
     },
     {
       "month": 11,
@@ -3334,6 +5070,14 @@
       "day": 8,
       "name": "蠍座のミロ",
       "work": "聖闘士星矢"
+    },
+    {
+      "month": 11,
+      "day": 8,
+      "name": "ジョー",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/100879?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
     },
     {
       "month": 11,
@@ -3361,9 +5105,89 @@
     },
     {
       "month": 11,
+      "day": 11,
+      "name": "遠見真矢",
+      "work": "蒼穹のファフナー",
+      "source": "https://fafner.jp/20th/20241111/",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20261118.pdf"
+    },
+    {
+      "month": 11,
+      "day": 11,
+      "name": "加山雄一",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/2/",
+      "machine_source": "https://www.sammy.co.jp/japanese/news/2017/658.html"
+    },
+    {
+      "month": 11,
+      "day": 11,
+      "name": "リリ",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/lili",
+      "machine_source": "https://yamasa-next.co.jp/slots"
+    },
+    {
+      "month": 11,
+      "day": 11,
+      "name": "神崎愛梨沙",
+      "work": "大工の源さんシリーズ",
+      "source": "https://x.com/sanyobussan/status/1458570167902871553",
+      "machine_source": "https://www.sanyobussan.co.jp/products/pk_daikunogensan_idaten/"
+    },
+    {
+      "month": 11,
+      "day": 12,
+      "name": "メナト",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/131971?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 11,
       "day": 13,
       "name": "霊屋ユウスケ",
       "work": "革命機ヴァルヴレイヴ"
+    },
+    {
+      "month": 11,
+      "day": 13,
+      "name": "ロベリア・カルリーニ",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/3/",
+      "machine_source": "https://www.sammy.co.jp/japanese/products/pachislot/2012/"
+    },
+    {
+      "month": 11,
+      "day": 13,
+      "name": "ホイメイ",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/131117?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 11,
+      "day": 14,
+      "name": "藤堂早紀",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 11,
+      "day": 14,
+      "name": "千歳ケイ",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/131093?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 11,
+      "day": 17,
+      "name": "シャア・アズナブル",
+      "work": "機動戦士ガンダム",
+      "source": "https://www.gundam-base.net/news/82452.html",
+      "machine_source": "https://www.bandainamcosevens.co.jp/product/pachinko/p%E3%83%95%E3%82%A3%E3%83%BC%E3%83%90%E3%83%BC%E6%A9%9F%E5%8B%95%E6%88%A6%E5%A3%AB%E3%82%AC%E3%83%B3%E3%83%80%E3%83%A0%E9%80%86%E8%A5%B2%E3%81%AE%E3%82%B7%E3%83%A3%E3%82%A2/"
     },
     {
       "month": 11,
@@ -3382,6 +5206,14 @@
       "day": 19,
       "name": "天獣星スフィンクスのファラオ",
       "work": "聖闘士星矢"
+    },
+    {
+      "month": 11,
+      "day": 19,
+      "name": "シャヒーン",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/shaheen",
+      "machine_source": "https://yamasa-next.co.jp/slots"
     },
     {
       "month": 11,
@@ -3409,6 +5241,14 @@
     },
     {
       "month": 11,
+      "day": 22,
+      "name": "マリアンヌ・ヴィ・ブリタニア",
+      "work": "コードギアス 反逆のルルーシュ",
+      "source": "https://x.com/geass_game/status/1991884311595769879",
+      "machine_source": "https://www.bandainamcosevens.co.jp/product/pachislot/%E3%82%B9%E3%83%9E%E3%82%B9%E3%83%AD-%E3%82%B3%E3%83%BC%E3%83%89%E3%82%AE%E3%82%A2%E3%82%B9-%E5%8F%8D%E9%80%86%E3%81%AE%E3%83%AB%E3%83%AB%E3%83%BC%E3%82%B7%E3%83%A5%EF%BC%8F%E5%BE%A9%E6%B4%BB%E3%81%AE/"
+    },
+    {
+      "month": 11,
       "day": 23,
       "name": "ブラックトレーダー",
       "work": "ツインエンジェルシリーズ"
@@ -3422,6 +5262,30 @@
     },
     {
       "month": 11,
+      "day": 23,
+      "name": "皆城総士②",
+      "work": "蒼穹のファフナー",
+      "source": "http://fafner-beyond.jp/character/",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20261118.pdf"
+    },
+    {
+      "month": 11,
+      "day": 23,
+      "name": "ルヴィ・カーマ",
+      "work": "蒼穹のファフナー",
+      "source": "http://fafner-beyond.jp/character/",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20261118.pdf"
+    },
+    {
+      "month": 11,
+      "day": 23,
+      "name": "ヴィクター・シュヴァリエ",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/victor-chevalier",
+      "machine_source": "https://yamasa-next.co.jp/slots"
+    },
+    {
+      "month": 11,
       "day": 24,
       "name": "ニール・ペニーウォート",
       "work": "ゴッドイーター"
@@ -3431,6 +5295,14 @@
       "day": 25,
       "name": "佐野エマ",
       "work": "東京リベンジャーズ"
+    },
+    {
+      "month": 11,
+      "day": 25,
+      "name": "梓川花楓",
+      "work": "青春ブタ野郎シリーズ",
+      "source": "https://ao-buta.com/santa/",
+      "machine_source": "https://www.heiwanet.co.jp/products/pachislot/ssb1/"
     },
     {
       "month": 11,
@@ -3462,6 +5334,14 @@
       "name": "ミカ",
       "work": "ガールズ＆パンツァー",
       "source": "https://girls-und-panzer-finale.jp/goods/birthday-sweets-mika-20241101/"
+    },
+    {
+      "month": 11,
+      "day": 30,
+      "name": "アリサ・ボスコノビッチ",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/alisa-bosconovitch",
+      "machine_source": "https://yamasa-next.co.jp/slots"
     },
     {
       "month": 12,
@@ -3501,6 +5381,22 @@
     },
     {
       "month": 12,
+      "day": 3,
+      "name": "リディア",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/lidia",
+      "machine_source": "https://yamasa-next.co.jp/slots"
+    },
+    {
+      "month": 12,
+      "day": 3,
+      "name": "メアリー",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130400?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 12,
       "day": 4,
       "name": "アスカ・ラングレー",
       "work": "エヴァンゲリオン"
@@ -3533,6 +5429,14 @@
     },
     {
       "month": 12,
+      "day": 5,
+      "name": "風間飛鳥",
+      "work": "鉄拳",
+      "source": "https://tekken.com/fighters/asuka-kazama",
+      "machine_source": "https://yamasa-next.co.jp/slots"
+    },
+    {
+      "month": 12,
       "day": 6,
       "name": "フレデリカ・バウマン",
       "work": "Re:ゼロから始める異世界生活"
@@ -3542,6 +5446,22 @@
       "day": 6,
       "name": "天鳥美馬",
       "work": "甲鉄城のカバネリ"
+    },
+    {
+      "month": 12,
+      "day": 6,
+      "name": "いぶき",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130742?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 12,
+      "day": 7,
+      "name": "近藤剣司",
+      "work": "蒼穹のファフナー",
+      "source": "http://fafner-beyond.jp/character/",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20261118.pdf"
     },
     {
       "month": 12,
@@ -3555,6 +5475,14 @@
       "name": "西絹代",
       "work": "ガールズ＆パンツァー",
       "source": "https://girls-und-panzer-finale.jp/goods/birthday-sweets-kinuyo-20241108/"
+    },
+    {
+      "month": 12,
+      "day": 8,
+      "name": "沖田十三",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
     },
     {
       "month": 12,
@@ -3576,10 +5504,34 @@
     },
     {
       "month": 12,
+      "day": 12,
+      "name": "シャムナ",
+      "work": "コードギアス 反逆のルルーシュ",
+      "source": "https://x.com/geass_game/status/1999132061584724040",
+      "machine_source": "https://www.bandainamcosevens.co.jp/product/pachislot/%E3%82%B9%E3%83%9E%E3%82%B9%E3%83%AD-%E3%82%B3%E3%83%BC%E3%83%89%E3%82%AE%E3%82%A2%E3%82%B9-%E5%8F%8D%E9%80%86%E3%81%AE%E3%83%AB%E3%83%AB%E3%83%BC%E3%82%B7%E3%83%A5%EF%BC%8F%E5%BE%A9%E6%B4%BB%E3%81%AE/"
+    },
+    {
+      "month": 12,
+      "day": 12,
+      "name": "クジラッキー",
+      "work": "海物語シリーズ",
+      "source": "https://x.com/sanyobussan/status/1999283063449403736",
+      "machine_source": "https://x.com/sanyobussan/status/1463326505958735873"
+    },
+    {
+      "month": 12,
       "day": 14,
       "name": "岡部倫太郎",
       "work": "STEINS;GATE",
       "source": "https://steinsgate.jp/elite/hooinkyoma/"
+    },
+    {
+      "month": 12,
+      "day": 14,
+      "name": "メッサー・イーレフェルト",
+      "work": "マクロスΔ",
+      "source": "https://x.com/macrossD/status/2000038038295212179",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/tool/03/press_20210216.pdf"
     },
     {
       "month": 12,
@@ -3664,6 +5616,14 @@
     },
     {
       "month": 12,
+      "day": 23,
+      "name": "ガイル",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130741?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 12,
       "day": 24,
       "name": "テスラ・バイオレット",
       "work": "ツインエンジェルシリーズ"
@@ -3676,15 +5636,55 @@
     },
     {
       "month": 12,
+      "day": 24,
+      "name": "森雪",
+      "work": "宇宙戦艦ヤマト",
+      "source": "https://www.yamato2202.net/character_mechanic/",
+      "machine_source": "https://www.p-yamato2202-tyouhadou.jp/"
+    },
+    {
+      "month": 12,
+      "day": 24,
+      "name": "フランチェスカ・ルッキーニ",
+      "work": "ストライクウィッチーズ",
+      "source": "https://w-witch.jp/strike_witches-rtb/character/",
+      "machine_source": "https://www.oizumi.co.jp/machine/sw/index.html"
+    },
+    {
+      "month": 12,
+      "day": 24,
+      "name": "レニ・ミルヒシュトラーセ",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/2/",
+      "machine_source": "https://www.sammy.co.jp/japanese/news/2017/658.html"
+    },
+    {
+      "month": 12,
       "day": 25,
       "name": "象日下部",
       "work": "炎炎ノ消防隊"
     },
     {
       "month": 12,
+      "day": 25,
+      "name": "高村椿",
+      "work": "サクラ大戦",
+      "source": "https://sakura-taisen.com/characters/1/",
+      "machine_source": "https://www.sammy.co.jp/japanese/news/2017/658.html"
+    },
+    {
+      "month": 12,
       "day": 26,
       "name": "鈴原トウジ",
       "work": "エヴァンゲリオン"
+    },
+    {
+      "month": 12,
+      "day": 27,
+      "name": "皆城総士①",
+      "work": "蒼穹のファフナー",
+      "source": "https://fafner.jp/20th/20241227/",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/IR/Timely/files/press_20261118.pdf"
     },
     {
       "month": 12,
@@ -3697,6 +5697,38 @@
       "day": 28,
       "name": "鈴木マコト",
       "work": "東京リベンジャーズ"
+    },
+    {
+      "month": 12,
+      "day": 28,
+      "name": "フロスト",
+      "work": "マジカルハロウィンシリーズ",
+      "source": "https://www.konami.com/amusement/psm/portal/magihallo/dl_wp_birthday2023.html",
+      "machine_source": "https://www.konami.com/amusement/psm/slot/magihallo-bt/"
+    },
+    {
+      "month": 12,
+      "day": 29,
+      "name": "是空",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/130581?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
+    },
+    {
+      "month": 12,
+      "day": 30,
+      "name": "ロイド・ブレーム",
+      "work": "マクロスΔ",
+      "source": "https://x.com/macrossD/status/2005836246547865607",
+      "machine_source": "https://www.sankyo-fever.co.jp/corporate/modify/tool/03/press_20210216.pdf"
+    },
+    {
+      "month": 12,
+      "day": 31,
+      "name": "イーグル",
+      "work": "ストリートファイター",
+      "source": "https://game.capcom.com/cfn/sfv/column/100882?lang=ja",
+      "machine_source": "https://www.enterrise.co.jp/slot.php"
     }
   ]
 }
