@@ -4,9 +4,9 @@
 // 分かった大きさだけを使う。読み込みの記録は localStorage の小さな1項目（DIAG_KEY）だけに書く。
 
 export const DIAG_KEY = 'database-viewer-diag';
-const PHASES = {open: '起動時の読み込み', drive: 'Googleドライブの更新', check: '日別キャッシュと本体の照合', calendar: 'カレンダーの日別計算と照合', scores: '日・機種一覧の日別採点と照合', trend: '台の推移の日別計算と照合'};
+const PHASES = {open: '起動時の読み込み', drive: 'Googleドライブの更新', check: '日別キャッシュと本体の照合', calendar: 'カレンダーの日別計算と照合', scores: '日・機種一覧の日別採点と照合', trend: '台の推移の日別計算と照合', nextday: '翌日候補の日別計算と照合'};
 // 照合（段階B0・B1、2026-11-18）は、記録があるときだけ行を出す（P’s CUBEの閲覧ページなど、照合しないページに出さない）。
-const OPTIONAL = new Set(['check', 'calendar', 'scores', 'trend']);
+const OPTIONAL = new Set(['check', 'calendar', 'scores', 'trend', 'nextday']);
 // このページが使う保存先。ほかの名前（同じ配信元の共有カレンダーなど）は名前だけ数える。
 const KNOWN = ['database-viewer', 'database-pscube-viewer', 'database-viewer-parts-v1', 'database-viewer-parts-pending-v1', 'database-viewer-days-v1'];
 
@@ -44,6 +44,8 @@ export function phaseStarted(phase, {storage = globalThis.localStorage, now = ()
     if (log.running.phase === 'scores') log.scores_halt = {at: log.running.at};
     // 台の推移の照合（段階B3）も同じ（trendHold）。
     if (log.running.phase === 'trend') log.trend_halt = {at: log.running.at};
+    // 翌日候補・★の照合（段階B4）も同じ（nextDayHold）。
+    if (log.running.phase === 'nextday') log.nextday_halt = {at: log.running.at};
   }
   log.running = {phase, at: now().toISOString()};
   writeLog(storage, log);
@@ -134,6 +136,23 @@ export function recordTrend(result, {storage = globalThis.localStorage, now = ()
   writeLog(storage, log);
 }
 
+// 翌日候補・★の照合（段階B4）も、途中で終わっていたらこの時間は止める。
+export const NEXTDAY_HOLD_MS = 24 * 60 * 60 * 1000;
+
+/** 翌日候補・★の照合を止めている間は、止めている期限（ISO）。止めていなければ null。 */
+export function nextDayHold({storage = globalThis.localStorage, now = () => new Date()} = {}) {
+  return holdUntil(readLog(storage).nextday_halt, NEXTDAY_HOLD_MS, now);
+}
+
+/** 翌日候補・★の照合結果（{status, days, records, store, targets, candidates, focus, mismatched, examples, message}）を控える。前の結果は置き換える。 */
+export function recordNextDay(result, {storage = globalThis.localStorage, now = () => new Date()} = {}) {
+  const log = readLog(storage);
+  const pick = ({status, days, records, store, targets, candidates, focus, mismatched, examples, message}) =>
+    ({status, days, records, store, targets: Array.isArray(targets) ? targets.slice(0, 10) : undefined, candidates, focus, mismatched, examples, message});
+  log.nextday = {...pick(result || {status: 'error'}), at: now().toISOString()};
+  writeLog(storage, log);
+}
+
 /**
  * 本体の保存に失敗したときの手がかり（2026-11-18）。回数と、最後の1回の種類だけを控える（保存した内容は控えない）。
  * stage：open（保存先を開けない）／write（書き込み）、event：error／abort（中断）、name・message：保存先が返したエラー
@@ -163,6 +182,7 @@ export function phaseFinished(phase, {storage = globalThis.localStorage, now = (
   if (phase === 'calendar') delete log.calendar_halt;
   if (phase === 'scores') delete log.scores_halt;
   if (phase === 'trend') delete log.trend_halt;
+  if (phase === 'nextday') delete log.nextday_halt;
   log.running = null;
   writeLog(storage, log);
 }
@@ -296,6 +316,19 @@ function trendLine(c) {
   return `台の推移の日別計算：照合できませんでした（${c.message || c.status}）${at}`;
 }
 
+function nextDayLine(c) {
+  const at = `（${when(c.at)}）`;
+  const on = (c.store ? `${STORE_NAMES[c.store] || c.store}・` : '')
+    + (Array.isArray(c.targets) && c.targets.length ? `${c.targets.map(short).join('・')}の${count(c.targets.length)}日` : `${count(c.days)}日`);
+  if (c.status === 'match') return `翌日候補・★の日別計算：一致（${on}・候補${count(c.candidates)}台・★${count(c.focus)}台）${at}`;
+  if (c.status === 'mismatch') {
+    const ex = (c.examples || []).map(e => `${e.store} ${short(e.day)} ${e.what} 今の計算［${e.old}］・日別［${e.next}］`).join('、');
+    return `翌日候補・★の日別計算：一致しない ${count(c.mismatched)}件（${on}。例：${ex}）${at}`;
+  }
+  if (c.status === 'no-cache') return `翌日候補・★の日別計算：日別キャッシュが無いので照合していません${at}`;
+  return `翌日候補・★の日別計算：照合できませんでした（${c.message || c.status}）${at}`;
+}
+
 /** 画面（「更新・差枚の取得状況」）に出す行。 */
 export function storageReportLines(report) {
   const lines = ['この端末の保存（診断）：保存した内容は読み直さず、変えていません。'];
@@ -351,6 +384,8 @@ export function storageReportLines(report) {
   if (sc) lines.push(scoresLine(sc));
   const tr = report.log.trend;
   if (tr) lines.push(trendLine(tr));
+  const nd = report.log.nextday;
+  if (nd) lines.push(nextDayLine(nd));
   const f = report.log.save_fail;
   if (f) {
     const where = f.stage === 'open' ? '保存先を開けない' : f.event === 'abort' ? '書き込みの途中で中断' : '書き込みのエラー';

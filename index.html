@@ -522,6 +522,12 @@
       async checkTrend(onDay, finish) {
         return dayCheck('trend', diag => diag.trendHold(), (diag, r) => diag.recordTrend(r), onDay, finish);
       },
+      // 段階B4（VIEWER_DAY_STORE.md、2026-12-01）：翌日候補（通常・バラエティ・幸町のジャグラー・ハナハナ）と★を、日別キャッシュの
+      // 窓（その日と前30暦日、幸町のジャグラー・ハナハナは前60暦日）だけから計算し、今の計算と照合して診断に出す。形は checkScores と
+      // 同じ（from より前の日は読まない）。読むだけで表示は変えない。
+      async checkNextDay(onDay, finish, from = null) {
+        return dayCheck('nextday', diag => diag.nextDayHold(), (diag, r) => diag.recordNextDay(r), onDay, finish, from);
+      },
       // 🌈の印（RAINBOW.md「iPhoneから付ける」）は本体（'data'、数十MB）と別の 'rainbow_marks' に置く。
       // 付け外し・共有の取り込みのたびに本体をまるごと読み書きすると、iPhoneのメモリが足りず落ちた
       // （2026-10-29）。本体に前から入っている印も使う（Dart側で合わせる）。
