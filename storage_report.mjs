@@ -320,13 +320,14 @@ function nextDayLine(c) {
   const at = `（${when(c.at)}）`;
   const on = (c.store ? `${STORE_NAMES[c.store] || c.store}・` : '')
     + (Array.isArray(c.targets) && c.targets.length ? `${c.targets.map(short).join('・')}の${count(c.targets.length)}日` : `${count(c.days)}日`);
-  if (c.status === 'match') return `翌日候補・★の日別計算：一致（${on}・候補${count(c.candidates)}台・★${count(c.focus)}台）${at}`;
+  // 本番のB4照合は負荷を抑えるため比較元も30／60日の窓で切る（全期間との一致は単体試験で検証）。診断表示にも明記する（2026-12-02）。
+  if (c.status === 'match') return `翌日候補・★の日別計算（窓内の比較）：一致（${on}・候補${count(c.candidates)}台・★${count(c.focus)}台）${at}`;
   if (c.status === 'mismatch') {
     const ex = (c.examples || []).map(e => `${e.store} ${short(e.day)} ${e.what} 今の計算［${e.old}］・日別［${e.next}］`).join('、');
-    return `翌日候補・★の日別計算：一致しない ${count(c.mismatched)}件（${on}。例：${ex}）${at}`;
+    return `翌日候補・★の日別計算（窓内の比較）：一致しない ${count(c.mismatched)}件（${on}。例：${ex}）${at}`;
   }
-  if (c.status === 'no-cache') return `翌日候補・★の日別計算：日別キャッシュが無いので照合していません${at}`;
-  return `翌日候補・★の日別計算：照合できませんでした（${c.message || c.status}）${at}`;
+  if (c.status === 'no-cache') return `翌日候補・★の日別計算（窓内の比較）：日別キャッシュが無いので照合していません${at}`;
+  return `翌日候補・★の日別計算（窓内の比較）：照合できませんでした（${c.message || c.status}）${at}`;
 }
 
 /** 画面（「更新・差枚の取得状況」）に出す行。 */
