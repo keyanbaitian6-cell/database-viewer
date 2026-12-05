@@ -528,6 +528,12 @@
       async checkNextDay(onDay, finish, from = null) {
         return dayCheck('nextday', diag => diag.nextDayHold(), (diag, r) => diag.recordNextDay(r), onDay, finish, from);
       },
+      // 段階B5（VIEWER_DAY_STORE.md、2026-12-05）：入替・低稼働継続／🌈の週表／本日の🌈／イベント週表の集計（自動の優・良と赤字が使う値）／
+      // 4大おすすめを、日別キャッシュ（全日。入替・低稼働とイベント週表の集計は期間を区切らない）から作り、今の計算と照合して診断に出す。
+      // 形は checkTrend と同じ。読むだけで表示は変えない。
+      async checkVariety(onDay, finish) {
+        return dayCheck('variety', diag => diag.varietyHold(), (diag, r) => diag.recordVariety(r), onDay, finish);
+      },
       // 🌈の印（RAINBOW.md「iPhoneから付ける」）は本体（'data'、数十MB）と別の 'rainbow_marks' に置く。
       // 付け外し・共有の取り込みのたびに本体をまるごと読み書きすると、iPhoneのメモリが足りず落ちた
       // （2026-10-29）。本体に前から入っている印も使う（Dart側で合わせる）。
