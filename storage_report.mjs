@@ -287,7 +287,7 @@ const seconds = ms => `${(ms / 1000).toLocaleString('ja-JP', {maximumFractionDig
 const when = s => Number.isFinite(Date.parse(s)) ? new Date(s).toLocaleString('ja-JP') : '不明';
 
 const short = day => typeof day === 'string' ? day.slice(5).replace('-', '/') : '?';
-const STORE_NAMES = {nagamachiminami: '長町南', saiwaichou: '幸町'};
+const STORE_NAMES = {nagamachiminami: '長町南', saiwaichou: '幸町', vegasnakakecho: 'ベガス名掛丁'};
 function checkLine(c) {
   const at = `（${when(c.at)}）`;
   if (c.status === 'match') return `日別キャッシュと本体：一致（${count(c.bodyDays)}日・${count(c.bodyRecords)}件）${at}`;
