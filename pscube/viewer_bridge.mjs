@@ -228,21 +228,39 @@ export function createPscubeBridge() {
     },
     async setPscubeType(scope, machine, type) {
       if (![null, 'normal', 'other'].includes(type)) throw new Error('機種タイプが不正です。');
-      const saved = await read();
-      if (!saved.data) throw new Error('先にデータを読み込んでください。');
-      const [, store, rate] = scope.split(':');
-      const normalize = s => s.replaceAll('+', ' ').replace(/\s+/g, ' ').trim();
-      let found = false;
-      const machines = saved.data.machines.map(m => {
-        if (m.store === store && m.rate === rate && normalize(m.machine) === machine) {
-          found = true; return {...m, machine_type:type};
-        }
-        return m;
-      });
-      if (!found) throw new Error('機種情報がありません。');
-      const data = validateData({...saved.data, machines});
-      await write(data, saved.meta);
-      return envelope(data, saved.meta);
+      const match = /^pscube:(c\d+):(\d+(?:\.\d+)?)$/.exec(scope ?? '');
+      if (!match) throw new Error('店舗・貸玉が不正です。');
+      const [, store, rate] = match;
+      const normalize = s => String(s ?? '').replaceAll('+', ' ').replace(/\s+/g, ' ').trim();
+      const targetMachine = normalize(machine);
+      const db = await open();
+      try {
+        // 1回の readwrite トランザクション内で最新の保存内容を読み、対象機種の machine_type だけを書き換える。
+        // 編集開始後に別タブが追加した台を history_days の置換で消さず、確定後の最新本文を返す（2026-12-13 点検②）。
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction('state', 'readwrite'), state = tx.objectStore('state');
+          const data = state.get('data'), meta = state.get('meta');
+          let updated, failure;
+          data.onsuccess = () => {
+            try {
+              if (!data.result) throw new Error('先にデータを読み込んでください。');
+              const valid = validateData(data.result);
+              let found = false;
+              const machines = valid.machines.map(m => {
+                if (m.store === store && m.rate === rate && normalize(m.machine) === targetMachine) {
+                  found = true; return {...m, machine_type: type};
+                }
+                return m;
+              });
+              if (!found) throw new Error('機種情報がありません。');
+              updated = validateData({...valid, machines});
+              state.put(updated, 'data');
+            } catch (e) { failure = e; tx.abort(); }
+          };
+          tx.oncomplete = () => resolve(envelope(updated, meta.result ?? {}));
+          tx.onerror = tx.onabort = () => reject(failure || tx.error || new Error('機種タイプを端末に保存できませんでした。'));
+        });
+      } finally { db.close(); }
     },
   };
 }

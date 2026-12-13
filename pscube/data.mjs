@@ -552,44 +552,65 @@ export function mergeData(stored, incoming) {
   const completeDays = new Set(fresh.history_days || []), freshKeys = new Set(fresh.records.map(recordKey));
   const records = new Map(old.records.filter(r => !completeDays.has(r.day) || freshKeys.has(recordKey(r))).map(r => [recordKey(r), r]));
   const rackDayKey = r => JSON.stringify([r.store, r.rate, r.rack, r.day]);
-  // 台・日 → 記録の鍵。サイトセブンがアナスロの台を置き換えるとき、別表記の古い記録を消すため。
-  const occupied = new Map([...records].map(([key, r]) => [rackDayKey(r), key]));
+  // 台・日 → Map(記録の鍵 → 記録)。補完と正規記録・サイトセブン更新の衝突を、機種名の表記違いや取り込み順によらず同じ規則で解決する。
+  const occupied = new Map();
+  for (const [key, r] of records) {
+    const id = rackDayKey(r);
+    if (!occupied.has(id)) occupied.set(id, new Map());
+    occupied.get(id).set(key, r);
+  }
   for (const r of fresh.records) {
     const key = recordKey(r);
-    // サイトセブンはアナスロで補った台を置き換える（PC import_backup・Android と同じ、2026-11-07）。
-    // 機種名の表記が違っても同じ台・日のアナスロの記録は消す。P’s CUBE本来は置き換えない。サイトセブンどうしは、
-    // 確定前（その日の23:30より前に取った）の台だけ、あとで取った台で置き換える（PC・Android と同じ、2026-11-08）。
-    const occupantKey = occupied.get(rackDayKey(r));
-    if (r.source_site === 'site777' && occupantKey && (records.get(occupantKey)?.source_site === 'anaslo' ||
-        site777Supersedes(records.get(occupantKey), r))) {
-      records.delete(occupantKey);
-      occupied.delete(rackDayKey(r));
+    const id = rackDayKey(r);
+    let occupants = occupied.get(id);
+    if (!occupants) { occupants = new Map(); occupied.set(id, occupants); }
+    const isSupplement = ['anaslo', 'site777'].includes(r.source_site);
+    // 正規記録は同じ店・貸玉・営業日・台番号の補完記録（別表記を含む）を置き換える。正規記録同士の別名衝突は自動削除しない。
+    // サイトセブンはアナスロまたは確定前のサイトセブンだけを置き換え、正規記録・確定済みサイトセブンは置き換えない。
+    if (!isSupplement) {
+      for (const [oldKey, oldRec] of [...occupants]) {
+        if (['anaslo', 'site777'].includes(oldRec.source_site) && oldKey !== key) {
+          records.delete(oldKey);
+          occupants.delete(oldKey);
+        }
+      }
+    } else if (r.source_site === 'site777') {
+      const blocked = [...occupants.values()].some(oldRec => oldRec.source_site !== 'anaslo' && !site777Supersedes(oldRec, r));
+      if (!blocked && occupants.size) {
+        for (const oldKey of [...occupants.keys()]) {
+          occupants.delete(oldKey);
+          if (oldKey !== key) records.delete(oldKey);
+        }
+      }
     }
     const previous = records.get(key);
-    if (['anaslo','site777'].includes(r.source_site) && occupied.has(rackDayKey(r))) {
+    if (isSupplement && occupants.size) {
       // 既にある台・日は補完で上書きしない。ただし同じアナスロのページの補完に、後で推定差枚を付けたときは
       // 推定差枚だけ移す（PC _merge・Android _merge と同じ、2026-11-06）。
       if (r.source_site==='anaslo' && previous?.source_site === 'anaslo' && r.net_estimate && r.source_sha256 === previous.source_sha256 &&
           JSON.stringify(r.net_estimate) !== JSON.stringify(previous.net_estimate ?? null)) {
-        records.set(key, {...previous, net_estimate: r.net_estimate});
+        const updated = {...previous, net_estimate: r.net_estimate};
+        records.set(key, updated);
+        occupants.set(key, updated);
       }
       // サイトセブンは同じ表・同じグラフ画像から後で付けた推定差枚だけ移す（PC・Android と同じ、2026-11-07）。
       if (r.source_site==='site777' && previous?.source_site === 'site777' && r.net_estimate && r.source_sha256 === previous.source_sha256 &&
           r.source_graph?.image_sha256 === previous.source_graph?.image_sha256 &&
           !(previous.net_estimate?.method === site777EstimateMethod && r.net_estimate.method === site777LegacyEstimateMethod) &&
           JSON.stringify(r.net_estimate) !== JSON.stringify(previous.net_estimate ?? null)) {
-        records.set(key, {...previous, net_estimate: r.net_estimate});
+        const updated = {...previous, net_estimate: r.net_estimate};
+        records.set(key, updated);
+        occupants.set(key, updated);
       }
       continue;
     }
-    occupied.set(rackDayKey(r), key);
-    if (!previous) { records.set(key, r); continue; }
-    if (['anaslo','site777'].includes(previous.source_site) && !['anaslo','site777'].includes(r.source_site)) { records.set(key, r); continue; }
+    if (!previous) { records.set(key, r); occupants.set(key, r); continue; }
+    if (['anaslo','site777'].includes(previous.source_site) && !isSupplement) { records.set(key, r); occupants.set(key, r); continue; }
     const sameNumbers = ['bb', 'rb', 'at_art', 'games', 'my'].every(k => previous[k] === r[k]);
     const oldTime = Date.parse(previous.observed_at), newTime = Date.parse(r.observed_at);
     const older = Number.isFinite(oldTime) && Number.isFinite(newTime)
       ? newTime < oldTime : r.games < previous.games;
-    if (older && !sameNumbers) continue;
+    if (older && !sameNumbers) { occupants.set(key, previous); continue; }
     const preferred = older ? previous : r;
     let graph = preferred.graph;
     if (sameNumbers) {
@@ -599,8 +620,10 @@ export function mergeData(stored, incoming) {
     }
     const alternate = older ? r : previous;
     const netCapture = mergeNetCapture(preferred,alternate,sameNumbers);
-    records.set(key, { ...preferred, graph, ...(netCapture ? {net_capture:netCapture} : {}),
-      ...(sameNumbers && preferred.net_medals == null && alternate.net_medals != null ? {net_medals:alternate.net_medals} : {}) });
+    const saved = { ...preferred, graph, ...(netCapture ? {net_capture:netCapture} : {}),
+      ...(sameNumbers && preferred.net_medals == null && alternate.net_medals != null ? {net_medals:alternate.net_medals} : {}) };
+    records.set(key, saved);
+    occupants.set(key, saved);
   }
   // Events are independent of machine/rack data. A removal is retained as a dated
   // null name so an older backup cannot bring the event back.

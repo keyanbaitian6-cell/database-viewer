@@ -579,7 +579,7 @@
         return (await pscubeBridge()).setDateEventDays(scope, days, name);
       },
       async setPscubeType(scope, machine, type) {
-        return (await pscubeBridge()).setPscubeType(scope, machine, type);
+        return remember(await (await pscubeBridge()).setPscubeType(scope, machine, type), 'pscube');
       },
     };
   })();
