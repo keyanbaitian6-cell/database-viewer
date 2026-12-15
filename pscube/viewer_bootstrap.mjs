@@ -30,7 +30,7 @@ bridge.storageReport = async () => {
 };
 bridge.phase = async (name, done) => {
   const diag = await import('../storage_report.mjs');
-  (done ? diag.phaseFinished : diag.phaseStarted)(name);
+  if (done) diag.phaseFinished(name); else await diag.phaseStarted(name, {view: 'pscube'});
 };
 // 前回のGoogleドライブの更新が途中で終わっていたら、起動時の自動更新を止めている期限（ISO）。無ければ null。
 // メルヘン版と同じ6時間の保険（storage_report.mjs の driveHold）。手動の更新ボタンはいつでも使える。

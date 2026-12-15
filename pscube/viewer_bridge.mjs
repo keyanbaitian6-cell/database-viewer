@@ -38,10 +38,13 @@ async function write(data, meta, mergeMeta = false) {
           // Another tab or Drive refresh may have saved a graph after read().
           // Merge against the latest value inside this transaction, while
           // keeping explicit machine type edits (including null removals).
-          const latest = current.result ? mergeData(validateData(current.result), data) : data;
+          // 2026-12-15（iPhoneで更新の途中に落ちる）：mergeData は中で両方を validateData し、検査済みの内容を返す。
+          // validateData は検査済みの内容に掛けても同じ結果（実データ45,908件で確認）なので、外側で重ねて掛けない
+          // （全履歴の写しが同時に増え、メモリの山になる）。data は save が検査済み、機種タイプは data の検査済みの値。
+          const latest = current.result ? mergeData(current.result, data) : data;
           const types = new Map(data.machines.map(m => [machineKey(m), m.machine_type]));
-          state.put(validateData({...latest, machines:latest.machines.map(m =>
-            types.has(machineKey(m)) ? {...m, machine_type:types.get(machineKey(m))} : m)}), 'data');
+          state.put({...latest, machines:latest.machines.map(m =>
+            types.has(machineKey(m)) ? {...m, machine_type:types.get(machineKey(m))} : m)}, 'data');
           state.put(mergeMeta ? {...previousMeta.result, ...meta} : meta, 'meta');
         } catch (e) { failure = e; tx.abort(); }
       };
@@ -52,8 +55,14 @@ async function write(data, meta, mergeMeta = false) {
     });
   } finally { db.close(); }
 }
-function envelope(data, meta = {}) {
-  return JSON.stringify({...validateData(data),
+// 端末の本文を日別キャッシュへ引き継ぐ（前と同じ）。別の関数にして、読んだ本文を返ったら手放す（2026-12-15）。
+async function rememberStored(url) {
+  const saved = (await read()).data;
+  if (saved) await rememberViewerHistory(url, 'pscube', saved);
+}
+function envelope(data, meta = {}, checked = false) {
+  // checked：data が validateData の結果そのもの（もう一度掛けても同じ。写しを作らない、2026-12-15）。
+  return JSON.stringify({...(checked ? data : validateData(data)),
     header: {source: 'pscube', exported_at: meta.exported_at ?? null},
     file: meta.file ?? 'P’s CUBE', loaded_at: meta.loaded_at ?? new Date().toISOString()});
 }
@@ -196,13 +205,20 @@ export function createPscubeBridge() {
       return envelope(validateData(doc), {file: url, exported_at: doc.exported_at});
     },
     async fromRemote(url, known) {
-      const saved = (await read()).data;
-      if (saved) await rememberViewerHistory(url, 'pscube', saved);
-      const result = await fetchDrive(url, known);
+      // 2026-12-15（iPhoneで更新の途中に落ちる）：全履歴の写しを、使い終わったら手放す（変数に残すと、Googleの読み込み・
+      // 統合の間も生き続けてメモリの山になる）。結果は前と同じ（mergeData は中で両方を検査し、検査済みの内容を返す）。
+      await rememberStored(url);
+      let result = await fetchDrive(url, known);
       if (result.unchanged) return null;
-      const old = (await read()).data;
-      return envelope(old ? mergeData(validateData(old), result.data) : result.data,
-        {file: 'Googleドライブ（自動）', exported_at: result.exportedAt});
+      const exportedAt = result.exportedAt;
+      let fresh = result.data;
+      result = null;
+      let old = (await read()).data;
+      let merged = old ? mergeData(old, fresh) : fresh;
+      old = null; fresh = null;
+      const text = envelope(merged, {file: 'Googleドライブ（自動）', exported_at: exportedAt}, true);
+      merged = null;
+      return text;
     },
     getRemote() { try { return localStorage.getItem(REMOTE_KEY); } catch { return null; } },
     setRemote(url) {
@@ -210,13 +226,27 @@ export function createPscubeBridge() {
     },
     async save(text) {
       // 旧データは書き込みトランザクション内で1回だけ読み、最新の内容と統合する。
-      const raw = JSON.parse(text), valid = validateData(raw);
-      await write(valid, {exported_at: raw.header?.exported_at ?? null,
-        file: raw.file ?? 'P’s CUBE', loaded_at: raw.loaded_at ?? new Date().toISOString()}, true);
+      // 解析しただけの写し（raw）は、検査済みの写しを作ったら手放す（書き込みの間も残すとメモリの山になる、2026-12-15）。
+      let raw = JSON.parse(text);
+      const valid = validateData(raw);
+      const meta = {exported_at: raw.header?.exported_at ?? null,
+        file: raw.file ?? 'P’s CUBE', loaded_at: raw.loaded_at ?? new Date().toISOString()};
+      raw = null;
+      await write(valid, meta, true);
     },
     async load() {
       const saved = await read();
       return saved.data ? envelope(saved.data, saved.meta) : null;
+    },
+    // Googleドライブの更新でDartが端末の本文と合わせるときの要約（2026-12-15、iPhoneで更新の途中に落ちる）。
+    // P’s CUBEは fromRemote の中で記録を統合済みで、Dartの統合（viewer_data.dart _mergeDecoded）が端末の本文から使うのは
+    // 取得状況（sync_status）だけ。load() と同じ外枠を、機種・記録を空にして作る（validateData の sync_status は、
+    // 保存した内容に source が無いので記録によらない）。全履歴の写し（文字列と解析）を作らない。無ければ null。
+    async loadSummary() {
+      const saved = await read();
+      if (!saved.data) return null;
+      const outer = envelope({...saved.data, machines: [], records: []}, saved.meta);
+      return JSON.stringify({envelope: outer, days: [], pscube: true});
     },
     async exportBackup() {
       const saved = await read();

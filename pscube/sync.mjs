@@ -107,6 +107,8 @@ export async function fetchDrive(base, known, {
     } catch (error) { throw explain(error); }
     let doc;
     try { doc = JSON.parse(text); } catch { throw new Error('Googleドライブの内容を読めません。'); }
+    // 解析したら全履歴の文字列は手放す（検査・統合の間も残すとメモリの山になる、2026-12-15）。
+    text = null;
     if (doc?.error) throw new Error(String(doc.error).slice(0, 200));
     if (doc?.format !== 'pscube-viewer') {
       throw new Error('P’s CUBEのファイルではありません。Apps Scriptを更新してください（database/PSCUBE_SYNC.md）。');

@@ -59,7 +59,7 @@
       if (!url) return null;
       const diag = await import('./storage_report.mjs');
       if (held(diag)) return null;
-      diag.phaseStarted(phase);
+      await diag.phaseStarted(phase, {view: 'meruhen'});
       let result;
       try {
         const {readViewerDays} = await import('./viewer_parts.mjs');
@@ -161,17 +161,68 @@
     // 読むときは同じ読み出しで本体と目印を一緒に読む。段階B1の差枚表は、照合した本体の目印と一緒に控え、目印が
     // 合うときだけ使う（書き出しの時刻と件数が同じ別の本体を取り違えない）。目印の無い古い本体は表を使わない。
     let loadedId = null;
+    // 書き込みの版（2026-12-15）：本体（'data'）を書くたびに、同じ書き込みで新しい版（'data_rev'）を書く。イベントだけの保存
+    // でも変わる（'data_id' は記録が同じなら変えない。差枚表の目印と役割を分ける）。読むときは本体と同じ読み出しで読み、
+    // 保存するときは saveIf が同じ書き込みの中で版を照合する（別タブが先に保存した新しい本文を、古い本文で巻き戻さない）。
+    // 版の無い古い本体は null。
+    let loadedRev = null;
     const newBodyId = () => (globalThis.crypto?.randomUUID?.() || (Date.now().toString(36) + '-' + Math.random().toString(36).slice(2)));
     async function readStoredWithId() {
       const db = await open();
       try {
         return await new Promise((resolve, reject) => {
           const tx = db.transaction(STORE), store = tx.objectStore(STORE);
-          const text = store.get('data'), id = store.get('data_id');
-          tx.oncomplete = () => resolve({text: text.result ?? null, id: typeof id.result === 'string' ? id.result : null});
-          tx.onerror = tx.onabort = () => reject(tx.error || text.error || id.error);
+          const text = store.get('data'), id = store.get('data_id'), rev = store.get('data_rev');
+          tx.oncomplete = () => resolve({text: text.result ?? null, id: typeof id.result === 'string' ? id.result : null,
+            rev: typeof rev.result === 'string' ? rev.result : null});
+          tx.onerror = tx.onabort = () => reject(tx.error || text.error || id.error || rev.error);
         });
       } finally { db.close(); }
+    }
+    // メルヘンの本体を書く（保存の失敗は診断に控える）。[expectRev] が undefined でなければ、同じ書き込みの中で今の版と
+    // 照合し、違えば何も書かずに {conflict: true} を返す（競合は保存の失敗として数えない）。書けたら {id, rev}。
+    async function writeMeruhen(text, bodyId, expectRev) {
+      const rev = newBodyId();
+      let stage = 'open', event = null, conflict = false, fail = null;
+      try {
+        const db = await open();
+        stage = 'write';
+        try {
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE, 'readwrite'), store = tx.objectStore(STORE);
+            const write = () => {
+              store.put(text, 'data'); store.put(bodyId, 'data_id'); store.put(rev, 'data_rev');
+              store.put('meruhen', 'active_source');
+            };
+            if (expectRev === undefined) write();
+            else {
+              const current = store.get('data_rev');
+              current.onsuccess = () => {
+                const now = typeof current.result === 'string' ? current.result : null;
+                if (now !== (typeof expectRev === 'string' ? expectRev : null)) { conflict = true; tx.abort(); return; }
+                try { write(); } catch (e) { fail = e; try { tx.abort(); } catch (_) {} reject(e); }
+              };
+            }
+            tx.oncomplete = resolve;
+            tx.onerror = tx.onabort = e => {
+              if (conflict) { resolve(); return; }
+              if (fail) return;
+              event = e?.type || null; reject(tx.error || new Error('端末に保存できませんでした。'));
+            };
+          });
+        } finally { db.close(); }
+      } catch (error) {
+        try {
+          (await import('./storage_report.mjs')).recordSaveFailure({stage, event, name: error?.name, message: error?.message,
+            chars: text.length, hidden: document.visibilityState === 'hidden'});
+        } catch (_) { /* 診断を控えられなくても、元の失敗を返す */ }
+        throw error;
+      }
+      if (conflict) return {conflict: true};
+      remember(text, 'meruhen');
+      loadedId = bodyId;
+      loadedRev = rev;
+      return {id: bodyId, rev};
     }
     // 端末の旧本文の日がすべて日別キャッシュ（Googleの部品）にあるか。旧本文は1件ずつ読み、日だけを控える（全件の
     // オブジェクトは作らない）。確かめられなければ false（今までどおり、旧本文を解析して引き継ぐ）。
@@ -391,19 +442,18 @@
       async save(text, meruhen = false, keepId = null) {
         // Dartで検査・組み立て済みのメルヘンJSONは、保存のために全文を解析し直さない。
         const pscube = !meruhen && JSON.parse(text).format === 'pscube-viewer';
-        if (pscube) await (await pscubeBridge()).save(text);
         // 保存に失敗したら、その種類（保存先が返したエラー名・中断の別・画面が裏だったか）を診断に控える
         // （2026-11-18：iPhoneで「端末に保存できませんでした」が出たが、原因の手がかりが残っていなかった）。保存の動きは変えない。
+        if (!pscube) return (await writeMeruhen(text, typeof keepId === 'string' && keepId ? keepId : newBodyId())).id;
+        await (await pscubeBridge()).save(text);
         let stage = 'open', event = null;
-        const bodyId = pscube ? null : (typeof keepId === 'string' && keepId ? keepId : newBodyId());
         try {
           const db = await open();
           stage = 'write';
           try {
             await new Promise((resolve, reject) => {
               const tx = db.transaction(STORE, 'readwrite');
-              if (!pscube) { tx.objectStore(STORE).put(text, 'data'); tx.objectStore(STORE).put(bodyId, 'data_id'); }
-              tx.objectStore(STORE).put(pscube ? 'pscube' : 'meruhen', 'active_source');
+              tx.objectStore(STORE).put('pscube', 'active_source');
               tx.oncomplete = resolve;
               tx.onerror = tx.onabort = e => { event = e?.type || null; reject(tx.error || new Error('端末に保存できませんでした。')); };
             });
@@ -411,23 +461,34 @@
         } catch (error) {
           try {
             (await import('./storage_report.mjs')).recordSaveFailure({stage, event, name: error?.name, message: error?.message,
-              chars: pscube ? null : text.length, hidden: document.visibilityState === 'hidden'});
+              chars: null, hidden: document.visibilityState === 'hidden'});
           } catch (_) { /* 診断を控えられなくても、元の失敗を返す */ }
           throw error;
         }
-        remember(text, pscube ? 'pscube' : 'meruhen');
-        if (!pscube) loadedId = bodyId;
-        return bodyId;
+        remember(text, 'pscube');
+        return null;
+      },
+      // メルヘンの本体を、読んだときの書き込みの版 [expectRev]（loadedRev・要約の rev。版の無い古い本体は null）が今も同じ
+      // ときだけ保存する（2026-12-15）。照合と書き込みは同じ IndexedDB の書き込みの中。JSON：書けたら {id, rev}、
+      // 別のタブなどが先に保存していたら {conflict: true}（何も書かない。呼び出し側が最新の本文で作り直す）。
+      // [keepId] は save と同じ（記録を変えないイベントだけの保存）。
+      async saveIf(text, keepId = null, expectRev = null) {
+        return JSON.stringify(await writeMeruhen(text, typeof keepId === 'string' && keepId ? keepId : newBodyId(),
+          typeof expectRev === 'string' ? expectRev : null));
       },
       async load() {
         loadedId = null;
+        loadedRev = null;
         if (await pscubeActive()) return remember(await (await pscubeBridge()).load(), 'pscube');
-        const {text, id} = await readStoredWithId();
+        const {text, id, rev} = await readStoredWithId();
         loadedId = text == null ? null : id;
+        loadedRev = text == null ? null : rev;
         return remember(text, 'meruhen');
       },
       // 直前の load（または save）の本体の目印。無ければ null。
       loadedId() { return loadedId; },
+      // 直前の load（または save・saveIf）の書き込みの版。無い・版の無い古い本体は null。
+      loadedRev() { return loadedRev; },
       // 保存の診断（「更新・差枚の取得状況」）。行の配列のJSON。
       async storageReport() {
         const diag = await import('./storage_report.mjs');
@@ -436,15 +497,17 @@
       // 重い読み込みの始まり・終わり。途中でページが終わったら、次に開いたときに数える（storage_report.mjs）。
       async phase(name, done) {
         const diag = await import('./storage_report.mjs');
-        (done ? diag.phaseFinished : diag.phaseStarted)(name);
+        if (done) diag.phaseFinished(name); else await diag.phaseStarted(name, {view: 'meruhen'});
       },
       // 端末に保存した本文の要約（Googleドライブの更新で、古い日を足す必要がないか調べるため）。記録の中身は
       // 読み込まず、記録を除いた外枠の原文（envelope）と、記録に出てくる日（days）だけを返す。JSON。
-      // 無い・読めない・P’s CUBEのときは null（呼び出し側は、本文を読む今までの方法を使う）。
+      // 無い・読めないときは null（呼び出し側は、本文を読む今までの方法を使う）。P’s CUBEは橋渡しの loadSummary
+      // （記録・機種を空にした外枠。2026-12-15）。
       async loadSummary() {
-        if (await pscubeActive()) return null;
+        if (await pscubeActive()) return (await pscubeBridge()).loadSummary();
         try {
-          let text = await readStored();
+          // 書き込みの版（rev）も同じ読み出しで読む。統合した本文の保存（saveIf）で、読んだあとに別のタブが保存していないかを照合する。
+          let {text, rev} = await readStoredWithId();
           if (!text) return null;
           const days = new Set();
           const stream = new Blob([text]).stream();
@@ -454,7 +517,7 @@
             if (row && typeof row === 'object' && !Array.isArray(row) && typeof row.day === 'string') days.add(row.day);
             return null;
           }});
-          return JSON.stringify({envelope: result.envelope, days: [...days]});
+          return JSON.stringify({envelope: result.envelope, days: [...days], rev});
         } catch { return null; }
       },
       // 前回のGoogleドライブの更新が途中で終わっていたら、起動時の自動更新を止めている期限（ISO）。無ければ null。
@@ -473,7 +536,7 @@
         if (!url) return null;
         const diag = await import('./storage_report.mjs');
         if (diag.checkHold()) return null;
-        diag.phaseStarted('check');
+        await diag.phaseStarted('check', {view: 'meruhen'});
         let result;
         try {
           const parser = window.databaseBackupStream || await import('./backup_stream.mjs');
