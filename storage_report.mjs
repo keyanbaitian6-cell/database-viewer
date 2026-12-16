@@ -107,6 +107,10 @@ export async function phaseStarted(phase, {storage = globalThis.localStorage, no
   // 記録より先にロックを取る（ほかのタブが、記録はあるのにロックが無い瞬間を見て、途中で終わったと数えないように）。
   const release = await acquireLock(locks, LOCK_PREFIX + id);
   if (release) releases.set(id, release);
+  // ロックの一覧を取ってから記録を読むまでの間に、ほかのタブが新しい区切りを始めることがある（ロックを取ってから記録を
+  // 書くので、一覧には無いが記録にはある）。一覧を取り始めた時刻より後に始まった実行は、生きているか判断できないので
+  // 数えない（2026-12-17、2タブの画面試験で、始まったばかりの別タブの更新を途中に数えて6時間止めた）。
+  const queriedAt = release ? now().getTime() : null;
   const alive = release ? await heldLockNames(locks) : null;
   const key = `${page}|${phase}`;
   const log = readLog(storage);
@@ -121,6 +125,7 @@ export async function phaseStarted(phase, {storage = globalThis.localStorage, no
     // このページのほかの区切り：区切りは順に行うので、始まった区切りより前のものは終わっていない（数える）。
     if (run?.page === page) { leftOver(log, run); delete log.runs[other]; ownRuns.delete(`${page}|${run.phase}`); continue; }
     if (alive && alive.has(LOCK_PREFIX + other)) continue;  // 別のタブ・別の版の画面で進行中
+    if (alive && Date.parse(run?.at) >= queriedAt) continue;  // 一覧を取ったあとに始まった（進行中）
     leftOver(log, run);
     delete log.runs[other];
   }
