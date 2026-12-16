@@ -339,16 +339,26 @@ export const DATE_EVENT_MAX = 60;
 export const SUFFIX_EVENT_NAME = '末尾イベ';
 const pscubeEventTime = v => {
   if (typeof v !== 'string') return null;
-  const m = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d+))?(Z|[+-]\d{2}:?\d{2})$/.exec(v);
-  if (!m) return null;
-  const frac = (m[2] || '').slice(0, 6).padEnd(6, '0');
-  const zone = m[3] === 'Z' ? 'Z' : m[3].replace(/^([+-]\d{2}):?(\d{2})$/, '$1:$2');
-  const ms = Date.parse(m[1] + '.' + frac.slice(0, 3) + zone);
-  return Number.isFinite(ms) ? {ms, us: Number(frac.slice(3, 6))} : null;
+  const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?(Z|([+-])(\d{2}):?(\d{2}))$/.exec(v);
+  if (!m || !validDay(m[1])) return null;
+  const hh = Number(m[2]), mm = Number(m[3]), ss = Number(m[4]);
+  if (hh > 23 || mm > 59 || ss > 59) return null;
+  let zone = 'Z';
+  if (m[6] !== 'Z') {
+    const oh = Number(m[8]), om = Number(m[9]);
+    if (oh > 23 || om > 59) return null;
+    zone = `${m[7]}${m[8]}:${m[9]}`;
+  }
+  const frac = (m[5] || '').slice(0, 6).padEnd(6, '0');
+  const head = `${m[1]}T${m[2]}:${m[3]}:${m[4]}`;
+  const ms = Date.parse(`${head}.${frac.slice(0, 3)}${zone}`);
+  const normalized = `${head}${m[5] ? '.' + m[5] : ''}${zone}`;
+  return Number.isFinite(ms) ? {ms, us: Number(frac.slice(3, 6)), normalized} : null;
 };
 const pscubeCompareEventTime = (a, b) => (a.ms !== b.ms ? a.ms - b.ms : a.us - b.us);
-const eventTime = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T.+(?:Z|[+-]\d{2}:\d{2})$/.test(v) && pscubeEventTime(v) !== null;
-const eventScope = e => e && typeof e.store === 'string' && /^c\d+$/.test(e.store) &&
+const normalizeEventTime = v => pscubeEventTime(v)?.normalized ?? null;
+const eventTime = v => normalizeEventTime(v) !== null;
+const eventScope = e => e && typeof e.store === 'string' && /^c\d{1,39}$/.test(e.store) &&
   typeof e.rate === 'string' && /^\d+(?:\.\d+)?$/.test(e.rate) && validDay(e.day);
 /** イベント名を整える。空・60文字超・改行などの制御文字は使えない（null は「イベントなし」）。 */
 export function cleanEventName(name) {
@@ -374,6 +384,34 @@ export function mergeDateEvents(stored = [], incoming = []) {
   return [...events.values()];
 }
 /**
+ * 共有ファイル（pscube-events-shared.json）のイベント一覧を Google スクリプト（validEvents）と同じ条件で検査し、
+ * 取り込める正常分と既存の不整合分に分ける（点検12）。削除は明示的な null のみ受け付ける。
+ */
+export function partitionSharedDateEvents(raw) {
+  if (!Array.isArray(raw) || raw.length > 100000) fail('共有イベントの一覧が不正です。');
+  const valid = [], invalid = [];
+  for (const e of raw) {
+    const normalizedAt = e && typeof e === 'object' ? normalizeEventTime(e.updated_at) : null;
+    const hasName = e && typeof e === 'object' && Object.hasOwn(e, 'name');
+    let name = undefined;
+    if (hasName) {
+      if (e.name === null) name = null;
+      else if (typeof e.name === 'string') {
+        const trimmed = e.name.trim();
+        if (trimmed.length > 0 && [...trimmed].length <= DATE_EVENT_MAX && !/[\u0000-\u001f\u007f]/.test(trimmed)) {
+          name = trimmed;
+        }
+      }
+    }
+    if (!eventScope(e) || !normalizedAt || name === undefined) {
+      invalid.push(e);
+      continue;
+    }
+    valid.push({store: e.store, rate: e.rate, day: e.day, name, updated_at: normalizedAt});
+  }
+  return {events: mergeDateEvents([], valid), invalid};
+}
+/**
  * 日付ごとのイベント名（自由記入、2026-10-06）。{store, rate, day, name, updated_at}。name が null の
  * 記録は「イベントを消した」印で、古いバックアップを読んでも消したイベントが戻らないよう残す。
  * 以前の末尾イベの印（suffix_events、enabled）は「末尾イベ」という名前（外した印は null）に読み替える。
@@ -383,8 +421,9 @@ export function validateDateEvents(raw, legacySuffix) {
     if (list == null) return [];
     if (!Array.isArray(list) || list.length > 100000) fail(`${what}が不正です。`);
     const result = list.map(e => {
-      if (!eventScope(e) || !eventTime(e.updated_at)) fail(`${what}が不正です。`);
-      return {store:e.store, rate:e.rate, day:e.day, name:convert(e), updated_at:e.updated_at};
+      const normalizedAt = e && typeof e === 'object' ? normalizeEventTime(e.updated_at) : null;
+      if (!eventScope(e) || !normalizedAt) fail(`${what}が不正です。`);
+      return {store:e.store, rate:e.rate, day:e.day, name:convert(e), updated_at:normalizedAt};
     });
     if (new Set(result.map(dateEventKey)).size !== result.length) fail(`${what}が重複しています。`);
     return result;
@@ -393,7 +432,10 @@ export function validateDateEvents(raw, legacySuffix) {
     if (typeof e.enabled !== 'boolean') fail('末尾イベの印が不正です。');
     return e.enabled ? SUFFIX_EVENT_NAME : null;
   }, '末尾イベの印');
-  const events = read(raw, e => cleanEventName(e.name), 'イベント名');
+  const events = read(raw, e => {
+    if (!Object.hasOwn(e, 'name')) fail('イベント名が不正です。');
+    return cleanEventName(e.name);
+  }, 'イベント名');
   return mergeDateEvents(legacy, events);
 }
 /** 今までに付けたイベント名（新しく使った順、重複なし）。入力欄の候補に使う。 */
@@ -576,11 +618,20 @@ export function mergeData(stored, incoming) {
       }
     } else if (r.source_site === 'site777') {
       const blocked = [...occupants.values()].some(oldRec => oldRec.source_site !== 'anaslo' && !site777Supersedes(oldRec, r));
-      if (!blocked && occupants.size) {
-        for (const oldKey of [...occupants.keys()]) {
-          occupants.delete(oldKey);
+      if (!blocked) {
+        const prior = occupants.get(key);
+        // 画像とゼロ線が一致する簡略曲線だけ、既存の詳しい点列を保つ。不明の曲線は不明のままにする。
+        const keepGraph = prior?.source_site === 'site777' && prior.graph && r.graph &&
+          prior.source_graph.image_sha256 === r.source_graph.image_sha256 &&
+          prior.graph.zero_y === r.graph.zero_y && prior.graph.points.length > r.graph.points.length;
+        for (const oldKey of occupants.keys()) {
           if (oldKey !== key) records.delete(oldKey);
         }
+        occupants.clear();
+        const saved = keepGraph ? {...r, graph: prior.graph} : r;
+        records.set(key, saved);
+        occupants.set(key, saved);
+        continue;
       }
     }
     const previous = records.get(key);

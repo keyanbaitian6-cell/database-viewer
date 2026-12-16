@@ -1,5 +1,5 @@
 import {readWebArchive} from './archive.mjs';
-import {emptyData, validateData, mergeData, parsePage, validDay, machineKey, dateEventKey, cleanEventName, mergeDateEvents, validateDateEvents} from './data.mjs';
+import {emptyData, validateData, mergeData, parsePage, validDay, machineKey, dateEventKey, cleanEventName, mergeDateEvents, partitionSharedDateEvents} from './data.mjs';
 import {applyGraphProbe} from './graph_probe.mjs';
 import {REMOTE_KEY, fetchDrive, buildBackup, backupFileName} from './sync.mjs';
 import {fetchShared, postShared} from '../shared_events.mjs';
@@ -150,14 +150,56 @@ async function timedEvents() {
   const saved = await read();
   return JSON.stringify(saved.data ? validateData(saved.data).date_events ?? [] : []);
 }
-// 共有ファイル（{format: 'database-events', events}）のイベントを端末に足す。変わらなければ null。
-async function mergeShared(text) {
-  let incoming;
+const SHARED_EVENTS_NOTICE_KEY = 'database-pscube-shared-events-notice';
+let sharedEventsNotice = null;
+function setSharedEventsNotice(message) {
+  sharedEventsNotice = message || null;
   try {
-    const doc = JSON.parse(text);
-    if (!doc || doc.format !== 'database-events' || !Array.isArray(doc.events)) return null;
-    incoming = validateDateEvents(doc.events);
-  } catch { return null; }
+    if (typeof localStorage !== 'undefined') {
+      if (sharedEventsNotice) localStorage.setItem(SHARED_EVENTS_NOTICE_KEY, sharedEventsNotice);
+      else localStorage.removeItem(SHARED_EVENTS_NOTICE_KEY);
+    }
+  } catch {}
+  if (sharedEventsNotice && typeof console !== 'undefined' && typeof console.warn === 'function') {
+    console.warn(sharedEventsNotice);
+  }
+  // 画面には帯を出さない（2026-12-17 利用者「帯は出さない」。画面の上に重ねた帯が「戻る」などのボタンを
+  // ふさいだため）。知らせは端末の記録（localStorage・console）と sharedEventsNotice() に残すだけ。
+}
+
+// 共有ファイル（{format: 'database-events', events}）のイベントを端末に足す。変わらなければ null。
+// 既存の不整合が混ざっていても正常分は取り込み、不整合は黙って消さずに通知する（点検12）。
+async function mergeShared(text) {
+  let doc;
+  try {
+    doc = JSON.parse(text);
+  } catch {
+    setSharedEventsNotice('共有イベントのファイルが読めないため、端末のイベントを保持しました。');
+    return null;
+  }
+  if (!doc || typeof doc !== 'object' || typeof doc.error === 'string') return null;
+  if (doc.format !== 'database-events' || !Array.isArray(doc.events)) {
+    setSharedEventsNotice('共有イベントの形式が合わないため、端末のイベントを保持しました。');
+    return null;
+  }
+  let partitioned;
+  try {
+    partitioned = partitionSharedDateEvents(doc.events);
+  } catch {
+    setSharedEventsNotice('共有イベントの一覧が上限を超えているか形式が合わないため、端末のイベントを保持しました。');
+    return null;
+  }
+  if (partitioned.invalid.length > 0) {
+    const first = partitioned.invalid[0];
+    const sample = first && typeof first === 'object'
+      ? [first.store, first.day, first.updated_at].filter(v => v != null && v !== '').map(String).join(' / ').slice(0, 80) || '項目不正'
+      : '項目不正';
+    setSharedEventsNotice(`共有イベントに形式の合わない項目が${partitioned.invalid.length}件あるため、その項目は取り込まずに元のデータを保持しました（${sample}）。`);
+  } else {
+    setSharedEventsNotice(null);
+  }
+  const incoming = partitioned.events;
+  if (!incoming.length) return null;
   const saved = await read();
   if (!saved.data) return null;
   const valid = validateData(saved.data);
@@ -179,6 +221,7 @@ export function createPscubeBridge() {
     mergePscubeShared: mergeShared,
     timedEvents,
     mergeShared,
+    sharedEventsNotice() { return sharedEventsNotice; },
     async importGraph(text) {
       const saved = await read();
       if (!saved.data) throw new Error('先にP’s CUBEのバックアップを読み込んでください。');

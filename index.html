@@ -139,7 +139,6 @@
 
     const pscubeModule = () => import('./pscube/viewer_bridge.mjs');
     const pscubeBridge = async () => (await pscubeModule()).createPscubeBridge();
-    let pickedEvents = null;
     // 保存の診断（web/storage_report.mjs）に出す本体の大きさ。読み込み・保存のときに分かった文字数だけを控え、
     // 診断のために本体を読み直さない。
     let loadedSize = null;
@@ -241,14 +240,14 @@
       } catch { return false; }
     }
     async function readEventMetadata() {
-      if (await pscubeActive()) return null;
-      let text = await readStored();
-      if (!text) return null;
+      let {text, rev} = await readStoredWithId();
+      if (text === null) return JSON.stringify({rev, records: [], date_events: []});
       const stream = new Blob([text]).stream();
       text = null;
       const parser = window.databaseBackupStream || await import('./backup_stream.mjs');
       const {document: doc} = await parser.readBackupJson(stream, {skipRecordValues: true});
-      return JSON.stringify({records: [], date_events: doc.date_events || []});
+      if (!Array.isArray(doc.records)) throw new Error('端末に保存した本文からイベントを読めませんでした。');
+      return JSON.stringify({rev, records: [], date_events: doc.date_events || []});
     }
     async function pscubeActive() {
       if (typeof indexedDB === 'undefined') return false;
@@ -265,7 +264,6 @@
     return {
       // ファイルを選んで読む。選ばなければ null。
       pick() {
-        pickedEvents = null;
         return new Promise((resolve, reject) => {
           const input = document.createElement('input');
           input.type = 'file';
@@ -280,10 +278,7 @@
               if (/\.webarchive$/i.test(file.name) || head.startsWith('bplist') || head.includes('WebMainResource') || /"format"\s*:\s*"pscube-viewer"/.test(head) || (/"rack"\s*:/.test(head) && /"graph"\s*:/.test(head))) {
                 resolve(await (await pscubeModule()).readPscubeFiles([file]));
               } else {
-                const result = await parse(file.stream());
-                // 別タブで入力した直後のイベントも拾う。古い台のオブジェクトは作らない。
-                try { pickedEvents = await readEventMetadata(); } catch { /* 表示中の入力を引き継ぐ。 */ }
-                resolve(finish(result, file.name));
+                resolve(finish(await parse(file.stream()), file.name));
               }
             }
             catch (error) { reject(error); }
@@ -292,7 +287,8 @@
           input.click();
         });
       },
-      pickedEvents() { return pickedEvents; },
+      // 手動ファイル読み込みで必要なイベントと書き込みの版だけを返す。古い台のオブジェクトは作らない。
+      readEventMetadata,
       // 同じサイトの中のファイルだけ（手元での確認用）。外部のURLは読まない。
       async fromUrl(url) {
         if (!url || /^[a-z]+:/i.test(url) || url.startsWith('//')) return null;
@@ -610,13 +606,19 @@
           });
         } finally { db.close(); }
       },
-      async saveMarks(text) {
+      async saveMarksIf(text, expected) {
         const db = await open();
         try {
-          await new Promise((resolve, reject) => {
-            const tx = db.transaction(STORE, 'readwrite');
-            tx.objectStore(STORE).put(text, 'rainbow_marks');
-            tx.oncomplete = resolve;
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE, 'readwrite'), store = tx.objectStore(STORE);
+            const current = store.get('rainbow_marks');
+            let matches = false;
+            // 読んだ後に別タブで更新されていたら、Dartで最新の印と合わせ直す。
+            current.onsuccess = () => {
+              matches = (current.result ?? null) === expected;
+              if (matches) store.put(text, 'rainbow_marks');
+            };
+            tx.oncomplete = () => resolve(matches);
             tx.onerror = tx.onabort = () => reject(tx.error || new Error('端末に保存できませんでした。'));
           });
         } finally { db.close(); }
