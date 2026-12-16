@@ -79,7 +79,10 @@ function vpCache() {
   // Reopening a long history must not retain every JSON string alongside the
   // decoded records. Read one day per transaction; never hold a transaction
   // open while awaiting crypto or rendering work.
-  async function* stream(key) {
+  // from（'YYYY-MM-DD'）を渡すと、それより前の日は本文を読まない（2026-12-17 Codex の点検 13。今までは全日の本文を
+  // 読んでから readViewerDays が捨てていたので、B2・B4 で対象外の古い日まで読み、古い日の欠けで対象の照合も止まっていた）。
+  // 見出しの全日の一覧と、最後の見出しの照合（別のタブの書き換えの検出）は今までどおり。from を省くと全日を読む。
+  async function* stream(key, from = null) {
     if (!globalThis.indexedDB) return;
     const db = await new Promise((resolve, reject) => {
       const request = indexedDB.open('database-viewer-parts-v1', 2);
@@ -102,6 +105,7 @@ function vpCache() {
       if (!head) return;
       yield {header: head.header, days: head.days};
       for (const day of head.days) {
+        if (from && day < from) continue;
         // Verify the head did not change during a concurrent tab's commit.
         // The final check also detects a writer that replaced an earlier day.
         const value = await read('history-days', key + '|' + day);
@@ -345,9 +349,9 @@ async function compareViewerHistory(url, site, readBody, normalize = row => row,
 async function readViewerDays(url, site, onDay, normalize = row => row, cache = vpCache(), from = null) {
   if (!cache.stream) return {status: 'unavailable'};
   let header = false, days = 0, records = 0;
-  for await (const value of cache.stream(vpEndpointKey(url, site))) {
+  for await (const value of cache.stream(vpEndpointKey(url, site), from)) {
     if (value.header) { header = true; continue; }
-    if (from && value.day < from) continue;
+    if (from && value.day < from) continue; // stream が from を見ない作り（試験の差し替えなど）でも同じ結果にする
     const rows = [];
     for (const text of Object.values(value.parts || {})) {
       const part = JSON.parse(text);
