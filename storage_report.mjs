@@ -513,7 +513,9 @@ export function storageReportLines(report) {
     const at = name => report.inspected[name];
     const viewer = at('database-viewer');
     if (viewer) {
+      // 段階B7（VIEWER_DAY_STORE.md）：外枠（window_meta）があれば、日別キャッシュから直近の日だけを読んで開いている。
       lines.push(`本体の保存先：${viewer.keys?.includes('data') ? 'メルヘンの本体あり' : 'メルヘンの本体なし'}`
+        + `${viewer.keys?.includes('window_meta') ? '・日別読み込み（日別キャッシュから直近92日を読んで開く。本体は読まない）' : ''}`
         + `${viewer.marks != null ? `・🌈の印（本体と別）${count(viewer.marks)}件（${count(viewer.marks_chars)}文字）` : '・本体と別の🌈の印なし'}`);
     } else lines.push(report.failed.includes('database-viewer') ? '本体の保存先：確認できませんでした' : '本体の保存先：まだありません');
     const pscube = at('database-pscube-viewer');

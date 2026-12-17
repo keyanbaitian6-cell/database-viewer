@@ -97,10 +97,12 @@
     };
     // 読んだ書き出し [doc] から、画面（Dart）へ渡す形を作る。parse（ストリーム）と fromDocument（読み込み済みの
     // 内容）で同じ形にする。
+    // 段階B7：日別読み込みの更新（記録は窓の日だけ）では、記録のある最も古い日（history_first）も外に出す。
     const shape = doc => {
-      const {records, candidate_snapshots, ...header} = doc;
+      const {records, candidate_snapshots, history_first, ...header} = doc;
       return {header, records, candidates: candidate_snapshots || [], date_events: doc.date_events || [],
-        ...(Array.isArray(doc.history_days) ? {history_days: doc.history_days} : {})};
+        ...(Array.isArray(doc.history_days) ? {history_days: doc.history_days} : {}),
+        ...(typeof history_first === 'string' ? {history_first} : {})};
     };
 
     // [known] は表示中の内容の書き出し時刻。先頭の行の exported_at が同じなら、
@@ -192,6 +194,8 @@
             const write = () => {
               store.put(text, 'data'); store.put(bodyId, 'data_id'); store.put(rev, 'data_rev');
               store.put('meruhen', 'active_source');
+              // 段階B7：本体を書いたら日別読み込みをやめる（本体が新しくなり、外枠の控えと食い違うため）。
+              store.delete('window_meta'); store.delete('window_meta_rev');
             };
             if (expectRev === undefined) write();
             else {
@@ -301,7 +305,9 @@
       // ファイルの書き出し時刻が [known]（表示中の内容の時刻）と同じなら、先頭の
       // 1行だけで読むのをやめて null を返す。開くたびに同じ中身を丸ごと読み直すと、
       // 通信と計算で電池を使うため。
-      async fromRemote(url, known) {
+      // [windowFrom]（段階B7、日別読み込みの間）を渡すと、日別の部品で日別キャッシュを全日更新し、返す記録はその日以降だけにする。
+      // 部品が使えない（古いスクリプト・Googleが部品を作り直す前）ときは、ファイル全体を読まずに今回の更新を見送る。
+      async fromRemote(url, known, windowFrom = null) {
         if (await pscubeActive()) return (await pscubeBridge()).fromRemote(url, known);
         if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url || '')) {
           throw new Error('GoogleのスクリプトのURL（https://script.google.com/macros/s/…/exec）を入れてください。');
@@ -341,10 +347,14 @@
             const checked = await checkVersion(url + '?check=1', options);
             version = checked.version ?? null;
             if (isUnchanged(versions.get(), version, known || null)) return null;
+            if (windowFrom && !(checked.parts && globalThis.crypto?.subtle)) {
+              const {VP_PARTS_PENDING} = await import('./viewer_parts.mjs');
+              throw new Error(VP_PARTS_PENDING);
+            }
             if (checked.parts && globalThis.crypto?.subtle) {
               const {fetchViewerParts, rememberViewerHistory, viewerHistoryCovers} = await import('./viewer_parts.mjs');
               // 端末の旧本文の日がすべて日別キャッシュにあれば、旧本文を引き継ぐ処理（全件の解析）は何もしないので省く。
-              if (!(await storedHistoryCovered(url, viewerHistoryCovers))) {
+              if (!windowFrom && !(await storedHistoryCovered(url, viewerHistoryCovers))) {
                 const saved = await window.databaseViewer.load();
                 if (saved) await rememberViewerHistory(url, 'meruhen', JSON.parse(saved));
               }
@@ -352,7 +362,7 @@
                 wait(); const response = await hedgedFetch(request, options);
                 if (!response.ok) throw Object.assign(new Error('http'), {status: response.status});
                 return response.json();
-              });
+              }, undefined, windowFrom ? {from: windowFrom} : {});
               full = {document: doc};
             } else if (checked.stream) full = { response: checked.response, stream: checked.stream };
             else if (!checked.response.ok) throw Object.assign(new Error('http'), { status: checked.response.status });
@@ -480,6 +490,90 @@
         loadedId = text == null ? null : id;
         loadedRev = text == null ? null : rev;
         return remember(text, 'meruhen');
+      },
+      // 段階B7（VIEWER_DAY_STORE.md、2026-12-17）：日別読み込みの外枠（本体から記録を除いたもの）と、その書き込みの版。
+      // JSON {text, rev}。日別読み込みでない（控えが無い）・P’s CUBE のときは null。
+      async windowMeta() {
+        if (await pscubeActive()) return null;
+        const db = await open();
+        try {
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE), store = tx.objectStore(STORE);
+            const text = store.get('window_meta'), rev = store.get('window_meta_rev');
+            tx.oncomplete = () => resolve(typeof text.result === 'string'
+              ? JSON.stringify({text: text.result, rev: typeof rev.result === 'string' ? rev.result : null}) : null);
+            tx.onerror = tx.onabort = () => reject(tx.error || text.error || rev.error);
+          });
+        } finally { db.close(); }
+      },
+      // 外枠を、読んだときの版 [expectRev] が今も同じときだけ書く（別のタブの保存・本体に戻ったことを巻き戻さない）。
+      // JSON：書けたら {rev}、版が違う・日別読み込みでなくなっていたら {conflict: true}（何も書かない）。
+      async saveWindowMetaIf(text, expectRev) {
+        const rev = newBodyId();
+        let conflict = false;
+        const db = await open();
+        try {
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE, 'readwrite'), store = tx.objectStore(STORE);
+            const current = store.get('window_meta_rev');
+            current.onsuccess = () => {
+              if (typeof current.result !== 'string' || current.result !== expectRev) { conflict = true; tx.abort(); return; }
+              store.put(text, 'window_meta'); store.put(rev, 'window_meta_rev');
+            };
+            tx.oncomplete = resolve;
+            tx.onerror = tx.onabort = () => conflict ? resolve() : reject(tx.error || new Error('端末に保存できませんでした。'));
+          });
+        } finally { db.close(); }
+        return JSON.stringify(conflict ? {conflict: true} : {rev});
+      },
+      // 日別読み込みに入る：本体の外枠（記録の中身は作らない。loadSummary と同じ読み方）を控える。本体の書き込みの版
+      // （data_rev）が [expectBodyRev] と同じときだけ（照合したあとに別のタブが本体を書いていたら入らない）。書けたら版、入らなければ null。
+      async enterWindow(expectBodyRev) {
+        if (await pscubeActive() || typeof expectBodyRev !== 'string') return null;
+        let {text, rev} = await readStoredWithId();
+        if (!text || rev !== expectBodyRev) return null;
+        const stream = new Blob([text]).stream();
+        text = null;
+        const parser = window.databaseBackupStream || await import('./backup_stream.mjs');
+        const result = await parser.readBackupJson(stream, {keepEnvelope: true, record: () => null});
+        const meta = JSON.parse(result.envelope);
+        if (!meta || typeof meta !== 'object' || !Array.isArray(meta.records)) return null;
+        meta.records = [];
+        const metaText = JSON.stringify(meta), metaRev = newBodyId();
+        let entered = false;
+        const db = await open();
+        try {
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE, 'readwrite'), store = tx.objectStore(STORE);
+            const current = store.get('data_rev');
+            current.onsuccess = () => {
+              if (current.result !== expectBodyRev) { tx.abort(); return; }
+              store.put(metaText, 'window_meta'); store.put(metaRev, 'window_meta_rev'); entered = true;
+            };
+            tx.oncomplete = resolve;
+            tx.onerror = tx.onabort = () => entered ? reject(tx.error) : resolve();
+          });
+        } finally { db.close(); }
+        return entered ? metaRev : null;
+      },
+      // 日別キャッシュの見出しにある全日の一覧（JSON の配列）。無い・読めないときは null。
+      async windowDays() {
+        let url = null;
+        try { url = localStorage.getItem('database-viewer-remote'); } catch { /* 無ければ null */ }
+        if (!url || await pscubeActive()) return null;
+        const {readViewerHead} = await import('./viewer_parts.mjs');
+        const head = await readViewerHead(url, 'meruhen');
+        return head ? JSON.stringify(head.days) : null;
+      },
+      // 日別キャッシュの [from]〜[to]（どちらも含む。null は端まで）の日を古い日から1日ずつ onDay(日, その日の記録のJSON) に渡す。
+      // 記録は表示と同じ整え（lighten）を当てる。JSON {status: 'ok'|'no-cache'|'unavailable', days, records}。
+      async readDays(from, to, onDay) {
+        let url = null;
+        try { url = localStorage.getItem('database-viewer-remote'); } catch { /* 無ければ読めない */ }
+        if (!url || await pscubeActive()) return JSON.stringify({status: 'unavailable'});
+        const {readViewerDays} = await import('./viewer_parts.mjs');
+        return JSON.stringify(await readViewerDays(url, 'meruhen', (day, rows) => onDay(day, JSON.stringify(rows)), lighten,
+          undefined, from || null, to || null));
       },
       // 直前の load（または save）の本体の目印。無ければ null。
       loadedId() { return loadedId; },

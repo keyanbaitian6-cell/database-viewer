@@ -82,7 +82,8 @@ function vpCache() {
   // from（'YYYY-MM-DD'）を渡すと、それより前の日は本文を読まない（2026-12-17 Codex の点検 13。今までは全日の本文を
   // 読んでから readViewerDays が捨てていたので、B2・B4 で対象外の古い日まで読み、古い日の欠けで対象の照合も止まっていた）。
   // 見出しの全日の一覧と、最後の見出しの照合（別のタブの書き換えの検出）は今までどおり。from を省くと全日を読む。
-  async function* stream(key, from = null) {
+  // to（'YYYY-MM-DD'）を渡すと、それより後の日も本文を読まない（段階B7、2026-12-17。窓より前の日だけを読む）。
+  async function* stream(key, from = null, to = null) {
     if (!globalThis.indexedDB) return;
     const db = await new Promise((resolve, reject) => {
       const request = indexedDB.open('database-viewer-parts-v1', 2);
@@ -106,6 +107,7 @@ function vpCache() {
       yield {header: head.header, days: head.days};
       for (const day of head.days) {
         if (from && day < from) continue;
+        if (to && day > to) continue;
         // Verify the head did not change during a concurrent tab's commit.
         // The final check also detects a writer that replaced an earlier day.
         const value = await read('history-days', key + '|' + day);
@@ -285,6 +287,16 @@ async function viewerHistoryExists(url, site, cache = vpCache()) {
   } catch { return false; }
   return false;
 }
+// 段階B7（2026-12-17）：日別キャッシュの見出しと、持っている全日の一覧（日の本文は読まない）。無い・読めないときは null。
+async function readViewerHead(url, site, cache = vpCache()) {
+  if (!cache.stream) return null;
+  try {
+    for await (const value of cache.stream(vpEndpointKey(url, site))) {
+      return value.header ? {header: value.header, days: [...value.days].sort()} : null;
+    }
+  } catch { return null; }
+  return null;
+}
 // 部品（fetchViewerParts）で更新してきた端末か：日別キャッシュの見出しに parts_at（部品の一覧の時刻）がある。
 // rememberViewerHistory で全文から移しただけの見出しには無い（P’s CUBE版は読む前にいつも移すので、日別キャッシュが
 // あるだけでは部品を使っていたとは言えない）。読めないときは false。2026-11-22。
@@ -346,12 +358,13 @@ async function compareViewerHistory(url, site, readBody, normalize = row => row,
 // normalize を掛けたもの）を onDay(day, rows) に渡す。書き込みはしない。1日ずつ渡すので、全日の記録を同時には持たない
 // （onDay が受け取ったあと、この関数は日の記録を持たない）。日別キャッシュが無ければ {status: 'no-cache'}。
 // from（'YYYY-MM-DD'）を渡すと、それより前の日は解析せず渡さない（段階B2：採点に要る「対象の日と前30日」だけを読む）。
-async function readViewerDays(url, site, onDay, normalize = row => row, cache = vpCache(), from = null) {
+async function readViewerDays(url, site, onDay, normalize = row => row, cache = vpCache(), from = null, to = null) {
   if (!cache.stream) return {status: 'unavailable'};
   let header = false, days = 0, records = 0;
-  for await (const value of cache.stream(vpEndpointKey(url, site), from)) {
+  for await (const value of cache.stream(vpEndpointKey(url, site), from, to)) {
     if (value.header) { header = true; continue; }
     if (from && value.day < from) continue; // stream が from を見ない作り（試験の差し替えなど）でも同じ結果にする
+    if (to && value.day > to) continue;
     const rows = [];
     for (const text of Object.values(value.parts || {})) {
       const part = JSON.parse(text);
@@ -393,7 +406,11 @@ async function readViewerHistory(url, site, cache = vpCache()) {
   }
   return {...cached.header, history: true, history_days: cached.days || [...vpCachedDays(cached).keys()], records};
 }
-async function fetchViewerParts(url, site, manifest, getJson, cache = vpCache()) {
+// [window.from]（'YYYY-MM-DD'、段階B7）を渡すと、日別キャッシュは今までどおり全日を更新・検査し、返す内容の記録だけを
+// その日以降にする（history_days は全日）。それより前の日の部品は解析した行を持たない（中身はハッシュで確かめる）。
+async function fetchViewerParts(url, site, manifest, getJson, cache = vpCache(), window = {}) {
+  const from = typeof window?.from === 'string' ? window.from : null;
+  const rowsOf = (text, p) => from && p.day < from ? null : vpRows(text, p);
   const m = vpValidManifest(manifest, site), endpoint = new URL(url);
   endpoint.search = ''; endpoint.hash = '';
   const key = endpoint.href + '|' + site;
@@ -411,7 +428,7 @@ async function fetchViewerParts(url, site, manifest, getJson, cache = vpCache())
     const text = cached?.parts?.[p.hash];
     // 端末内の欠損・破損も、当該パーツだけ再取得する。
     if (typeof text === 'string' && new TextEncoder().encode(text).length === p.bytes && await vpClientHash(text) === p.hash) {
-      parsedRows.set(p.hash, vpRows(text, p)); verified.add(p.hash); parts.set(p.hash, text);
+      parsedRows.set(p.hash, rowsOf(text, p)); verified.add(p.hash); parts.set(p.hash, text);
     } else missing.push(p);
   }
   // 前回の読み込みが途中で失敗していたら、読み終えていた部品を使う（一致を確かめたものだけ）。
@@ -423,7 +440,7 @@ async function fetchViewerParts(url, site, manifest, getJson, cache = vpCache())
       const p = missing[i], text = saved.get(p.hash);
       if (typeof text !== 'string' || new TextEncoder().encode(text).length !== p.bytes || await vpClientHash(text) !== p.hash) continue;
       let rows;
-      try { rows = vpRows(text, p); } catch { continue; }
+      try { rows = vpRows(text, p); if (from && p.day < from) rows = null; } catch { continue; }
       parsedRows.set(p.hash, rows); verified.add(p.hash); parts.set(p.hash, text); fetched.add(p.hash); missing.splice(i, 1);
     }
   }
@@ -439,7 +456,8 @@ async function fetchViewerParts(url, site, manifest, getJson, cache = vpCache())
       const p = batch[j], item = result.parts[j];
       if (item?.hash !== p.hash || typeof item.text !== 'string' || new TextEncoder().encode(item.text).length !== p.bytes ||
           await vpClientHash(item.text) !== p.hash) throw new Error('閲覧用の日別データが一致しません。');
-      parsedRows.set(p.hash, vpRows(item.text, p)); verified.add(p.hash); parts.set(p.hash, item.text); fetched.add(p.hash);
+      const rows = vpRows(item.text, p); // 取り直した部品は形も確かめる（窓より前の日は解析した行を持たない）
+      parsedRows.set(p.hash, from && p.day < from ? null : rows); verified.add(p.hash); parts.set(p.hash, item.text); fetched.add(p.hash);
     }
     // 次の部品で失敗しても、ここまでの分は次の読み込みで使う（残りが無ければ保存しない）。
     if (pending && i + VP_BATCH < missing.length) {
@@ -481,7 +499,10 @@ async function fetchViewerParts(url, site, manifest, getJson, cache = vpCache())
   // 日別に保存した過去分も既存画面へ渡す。画面・採点規則は変えない。
   // グラフの線の参照（台の画面を開いたときに fetchViewerCurves で読む）は、端末に保存する見出しにも残す。
   const curveRefs = vpPublicCurves(m);
-  const doc = {...m.header, ...curveRefs, history: true, history_days: [...history.keys()].sort(), records: [...history].sort(([a], [b]) => a.localeCompare(b))
+  // 窓で返すとき（段階B7）は、記録のある最も古い日も添える（イベントの統合の「記録より前の日」に、全日の記録と同じ日を使う）。
+  const historyFirst = from ? [...history].filter(([, texts]) => Object.keys(texts).length).map(([day]) => day).sort()[0] ?? null : null;
+  const doc = {...m.header, ...curveRefs, history: true, history_days: [...history.keys()].sort(), ...(from ? {history_first: historyFirst} : {}), records: [...history].sort(([a], [b]) => a.localeCompare(b))
+    .filter(([day]) => !from || day >= from)
     .flatMap(([day, texts]) => Object.entries(texts).flatMap(([hash, text]) => {
       const rows = parsedRows.get(hash) ?? JSON.parse(text);
       if (!Array.isArray(rows) || rows.some(r => r?.day !== day)) throw new Error('保存した履歴の日付が一致しません。');
@@ -1036,4 +1057,4 @@ function createViewerDayStore({dbName = VD_DB} = {}) {
   return {inspect, writeDays, readRange, streamRange, readMetadata, readQuarantine, migrateLegacy, abandonMigration, syncParts, collect};
 }
 
-export {fetchViewerParts, fetchViewerDocument, fetchViewerCurves, rememberViewerHistory, viewerHistoryCovers, viewerHistoryExists, compareViewerHistory, readViewerDays, readViewerHistory, createViewerDayStore, viewerPartsHistory, VP_PARTS_PENDING};
+export {fetchViewerParts, fetchViewerDocument, fetchViewerCurves, rememberViewerHistory, viewerHistoryCovers, viewerHistoryExists, compareViewerHistory, readViewerDays, readViewerHistory, readViewerHead, createViewerDayStore, viewerPartsHistory, VP_PARTS_PENDING};
