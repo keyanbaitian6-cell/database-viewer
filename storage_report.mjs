@@ -4,9 +4,9 @@
 // 分かった大きさだけを使う。読み込みの記録は localStorage の小さな1項目（DIAG_KEY）だけに書く。
 
 export const DIAG_KEY = 'database-viewer-diag';
-const PHASES = {open: '起動時の読み込み', drive: 'Googleドライブの更新', check: '日別キャッシュと本体の照合', calendar: 'カレンダーの日別計算と照合', scores: '日・機種一覧の日別採点と照合', trend: '台の推移の日別計算と照合', nextday: '翌日候補の日別計算と照合', variety: 'バラエティ・イベントの画面の日別計算と照合'};
+const PHASES = {open: '起動時の読み込み', drive: 'Googleドライブの更新', check: '日別キャッシュと本体の照合', calendar: 'カレンダーの日別計算と照合', scores: '日・機種一覧の日別採点と照合', trend: '台の推移の日別計算と照合', nextday: '翌日候補の日別計算と照合', variety: 'バラエティ・イベントの画面の日別計算と照合', answer: '答え合わせ・新規予測の日別計算と照合'};
 // 照合（段階B0・B1、2026-11-18）は、記録があるときだけ行を出す（P’s CUBEの閲覧ページなど、照合しないページに出さない）。
-const OPTIONAL = new Set(['check', 'calendar', 'scores', 'trend', 'nextday', 'variety']);
+const OPTIONAL = new Set(['check', 'calendar', 'scores', 'trend', 'nextday', 'variety', 'answer']);
 // このページが使う保存先。ほかの名前（同じ配信元の共有カレンダーなど）は名前だけ数える。
 const KNOWN = ['database-viewer', 'database-pscube-viewer', 'database-viewer-parts-v1', 'database-viewer-parts-pending-v1', 'database-viewer-days-v1'];
 
@@ -72,6 +72,8 @@ function leftOver(log, run) {
   if (run.phase === 'nextday') log.nextday_halt = {at: run.at};
   // バラエティ・イベントの画面の照合（段階B5）も同じ（varietyHold）。
   if (run.phase === 'variety') log.variety_halt = {at: run.at};
+  // 答え合わせの照合（段階B6の1つ目）も同じ（answerHold）。
+  if (run.phase === 'answer') log.answer_halt = {at: run.at};
 }
 
 async function heldLockNames(locks) {
@@ -253,6 +255,23 @@ export function recordVariety(result, {storage = globalThis.localStorage, now = 
   writeLog(storage, log);
 }
 
+// 答え合わせ・新規予測の照合（段階B6、2026-12-17）も、途中で終わっていたらこの時間は止める。
+export const ANSWER_HOLD_MS = 24 * 60 * 60 * 1000;
+
+/** 答え合わせの照合を止めている間は、止めている期限（ISO）。止めていなければ null。 */
+export function answerHold({storage = globalThis.localStorage, now = () => new Date()} = {}) {
+  return holdUntil(readLog(storage).answer_halt, ANSWER_HOLD_MS, now);
+}
+
+/** 答え合わせ・新規予測の照合結果（{status, days, records, store, targets, answer_days, candidates, exploratory, mismatched, examples, message}）を控える。前の結果は置き換える。 */
+export function recordAnswer(result, {storage = globalThis.localStorage, now = () => new Date()} = {}) {
+  const log = readLog(storage);
+  const pick = ({status, days, records, store, targets, answer_days, candidates, exploratory, mismatched, examples, message}) =>
+    ({status, days, records, store, targets: Array.isArray(targets) ? targets.slice(0, 10) : undefined, answer_days, candidates, exploratory, mismatched, examples, message});
+  log.answer = {...pick(result || {status: 'error'}), at: now().toISOString()};
+  writeLog(storage, log);
+}
+
 /**
  * 本体の保存に失敗したときの手がかり（2026-11-18）。回数と、最後の1回の種類だけを控える（保存した内容は控えない）。
  * stage：open（保存先を開けない）／write（書き込み）、event：error／abort（中断）、name・message：保存先が返したエラー
@@ -299,6 +318,7 @@ function finishRun(phase, id, storage, now) {
   if (phase === 'trend') delete log.trend_halt;
   if (phase === 'nextday') delete log.nextday_halt;
   if (phase === 'variety') delete log.variety_halt;
+  if (phase === 'answer') delete log.answer_halt;
   writeLog(storage, log);
 }
 
@@ -461,6 +481,20 @@ function varietyLine(c) {
   return `バラエティ・イベントの画面の日別計算：照合できませんでした（${c.message || c.status}）${at}`;
 }
 
+function answerLine(c) {
+  const at = `（${when(c.at)}）`;
+  const on = (c.store ? `${STORE_NAMES[c.store] || c.store}・` : '')
+    + (Array.isArray(c.targets) && c.targets.length ? `${c.targets.map(short).join('・')}の${count(c.targets.length)}日` : `${count(c.days)}日`);
+  // 翌日候補（B4）と同じく、比較元も本体の窓（その日と前61暦日）で切る（全期間との一致は単体試験で検証）。
+  if (c.status === 'match') return `答え合わせ・新規予測の日別計算（窓内の比較）：一致（${on}・答え合わせ${count(c.answer_days)}日・候補${count(c.candidates)}台・新規予測${count(c.exploratory)}台）${at}`;
+  if (c.status === 'mismatch') {
+    const ex = (c.examples || []).map(e => `${e.store} ${short(e.day)} ${e.what} 今の計算［${e.old}］・日別［${e.next}］`).join('、');
+    return `答え合わせ・新規予測の日別計算（窓内の比較）：一致しない ${count(c.mismatched)}件（${on}。例：${ex}）${at}`;
+  }
+  if (c.status === 'no-cache') return `答え合わせ・新規予測の日別計算（窓内の比較）：日別キャッシュが無いので照合していません${at}`;
+  return `答え合わせ・新規予測の日別計算（窓内の比較）：照合できませんでした（${c.message || c.status}）${at}`;
+}
+
 /** 画面（「更新・差枚の取得状況」）に出す行。 */
 export function storageReportLines(report) {
   const lines = ['この端末の保存（診断）：保存した内容は読み直さず、変えていません。'];
@@ -520,6 +554,8 @@ export function storageReportLines(report) {
   if (nd) lines.push(nextDayLine(nd));
   const va = report.log.variety;
   if (va) lines.push(varietyLine(va));
+  const an = report.log.answer;
+  if (an) lines.push(answerLine(an));
   const f = report.log.save_fail;
   if (f) {
     const where = f.stage === 'open' ? '保存先を開けない' : f.event === 'abort' ? '書き込みの途中で中断' : '書き込みのエラー';
