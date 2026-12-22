@@ -457,6 +457,12 @@ export function validNetEstimate(e) {
     Math.abs(e.value) <= 1000000 && typeof e.sure === 'boolean' && e.method === 'anaslo-graph-v1';
 }
 
+// 台データオンラインの台の推定差枚（PC daidata_net.valid・Dart validDaidataNetEstimate と同じ形、2026-12-22）。
+export function validDaidataNetEstimate(e) {
+  return !!e && typeof e === 'object' && !Array.isArray(e) && Object.keys(e).length === 3 && Number.isSafeInteger(e.value) &&
+    Math.abs(e.value) <= 1000000 && typeof e.sure === 'boolean' && e.method === 'daidata-graph-v1';
+}
+
 // サイトセブンの台の推定差枚（PC site777_net.valid・Dart validSite777NetEstimate と同じ形、2026-11-07）。
 // グラフ画像の目盛りから読んだ値。旧方式は50枚単位、新方式は1枚単位。
 const site777LegacyEstimateMethod = 'site777-axis-pixels-v1';
@@ -534,7 +540,7 @@ export function validateDaidataRecord(r) {
       typeof r.source_machine!=='string' || !r.source_machine.trim() ||
       typeof r.source_sha256!=='string' || !/^[0-9a-f]{64}$/.test(r.source_sha256) ||
       ['my','at_art','graph','detail_url','observed_at','net_medals'].some(k=>!Object.hasOwn(r,k)) ||
-      ['detail_url','observed_at','net_medals'].some(k=>r[k]!==null) || Object.hasOwn(r,'net_estimate') || r.net_capture!=null ||
+      ['detail_url','observed_at','net_medals'].some(k=>r[k]!==null) || (Object.hasOwn(r,'net_estimate') && !validDaidataNetEstimate(r.net_estimate)) || r.net_capture!=null ||
       ['my','at_art'].some(k=>r[k]!==null&&(!integer(r[k])||r[k]>1000000))) fail('台データオンラインの出典・数値・欠損値が不正です。');
   const captured=Date.parse(r.source_captured_at);
   const age=Number.isFinite(captured)?(Date.parse(new Date(captured+9*3600000).toISOString().slice(0,10))-Date.parse(r.day))/86400000:NaN;
@@ -581,7 +587,7 @@ export function validateData(raw) {
     if (daidata) validateDaidataRecord(r);
     for (const k of (site777 || daidata) ? ['bb','rb','games'] : external ? ['bb', 'rb', 'at_art', 'games'] : ['bb', 'rb', 'at_art', 'games', 'my']) if (!integer(r[k])) fail('台の数値が不正です。');
     if (r.net_medals != null && (!Number.isSafeInteger(r.net_medals) || Math.abs(r.net_medals) > 1000000)) fail('差枚の数値が不正です。');
-    if (r.net_estimate != null && !(anaslo ? validNetEstimate(r.net_estimate) : site777 && validSite777NetEstimate(r.net_estimate))) fail('推定差枚の形式が不正です。');
+    if (r.net_estimate != null && !(anaslo ? validNetEstimate(r.net_estimate) : daidata ? validDaidataNetEstimate(r.net_estimate) : site777 && validSite777NetEstimate(r.net_estimate))) fail('推定差枚の形式が不正です。');
     let graph = null;
     if (r.graph != null) {
       const g = r.graph;
