@@ -1,9 +1,15 @@
 // 閲覧ページの保存の診断（VIEWER_DAY_STORE.md の次の手順①「読取専用の保存診断」、2026-10-31）。
 // iPhoneのSafariにどれだけ保存しているかと、読み込みが最後まで終わったか（落ちていないか）を見る。
 // 保存した内容は読み直さず変えない。本体（数十MB）や日別の本文は開かず、件数と、読み込んだときに
-// 分かった大きさだけを使う。読み込みの記録は localStorage の小さな1項目（DIAG_KEY）だけに書く。
+// 分かった大きさだけを使う。読み込みの記録は localStorage の小さな1項目（DIAG_KEY）と、実行中の印（RUN_KEY）だけに書く。
 
 export const DIAG_KEY = 'database-viewer-diag';
+// 実行中の印（2026-12-23）。実行ごとに1項目で、始めたページが書き、終わったら消す。ほかのタブは localStorage の変更が少し遅れて
+// 見えるので、1項目（DIAG_KEY）に全部の実行を入れて読んで書くと、別のタブが古い一覧を書き戻し、終わった実行が復活していた。
+const RUN_KEY = 'database-viewer-run:';
+const DONE_MS = 60 * 1000;      // 数えた実行の識別を控えておく時間（二重に数えない・書き戻しで消えたことに気づくため）
+const SETTLE_MS = 1000;         // 書いた内容がほかのタブに届くのを待つ時間
+const SETTLE_TRIES = 3;
 const PHASES = {open: '起動時の読み込み', drive: 'Googleドライブの更新', check: '日別キャッシュと本体の照合', calendar: 'カレンダーの日別計算と照合', scores: '日・機種一覧の日別採点と照合', trend: '台の推移の日別計算と照合', nextday: '翌日候補の日別計算と照合', variety: 'バラエティ・イベントの画面の日別計算と照合', answer: '答え合わせ・新規予測の日別計算と照合'};
 // 照合（段階B0・B1、2026-11-18）は、記録があるときだけ行を出す（P’s CUBEの閲覧ページなど、照合しないページに出さない）。
 const OPTIONAL = new Set(['check', 'calendar', 'scores', 'trend', 'nextday', 'variety', 'answer']);
@@ -13,7 +19,30 @@ const KNOWN = ['database-viewer', 'database-pscube-viewer', 'database-viewer-par
 // 画面の名前（診断の表示用）。メルヘン版（index.html）と P’s CUBE版（pscube/viewer_bootstrap.mjs）は同じ配信元で、この記録を共有する。
 const VIEWS = {meruhen: 'メルヘン版', pscube: 'P’s CUBE版'};
 
+// 実行中の印を集める（始めた順）。[own] は「印の項目がある実行」の目印で、DIAG_KEY の中の写しと、前の版が書いた実行を見分ける。
+function readRuns(storage) {
+  const found = [];
+  try {
+    for (let i = 0; i < (storage?.length ?? 0); i++) {
+      const key = storage.key(i);
+      if (!key?.startsWith(RUN_KEY)) continue;
+      try {
+        const run = JSON.parse(storage.getItem(key));
+        if (run && typeof run === 'object') found.push([key.slice(RUN_KEY.length), {...run, own: true}]);
+      } catch { /* 壊れた印は使わない */ }
+    }
+  } catch { /* 読めなくても画面は止めない */ }
+  return found.sort(([a, x], [b, y]) => `${x.at} ${a}`.localeCompare(`${y.at} ${b}`));
+}
+
+// [log.runs] は、実行中の印と、前の版が書いた実行（印が無い）。DIAG_KEY の中の写しは、書き戻しで古いことがあるので使わない。
 function readLog(storage) {
+  const log = readSaved(storage);
+  log.runs = Object.fromEntries([...Object.entries(log.runs).filter(([, run]) => run && !run.own), ...readRuns(storage)]);
+  return log;
+}
+
+function readSaved(storage) {
   try {
     const log = JSON.parse(storage?.getItem(DIAG_KEY) || 'null');
     if (log && log.version === 1 && log.phases && typeof log.phases === 'object') {
@@ -27,12 +56,53 @@ function readLog(storage) {
   return {version: 1, running: null, runs: {}, phases: {}};
 }
 
-function writeLog(storage, log) {
+function logText(log) {
   // running は、進行中の実行のうちいちばん新しいものの写し（無ければ null）。診断の表示・試験・計測の道具が読む。
   const latest = Object.values(log.runs || {}).filter(run => run && typeof run.at === 'string')
     .sort((a, b) => a.at.localeCompare(b.at)).pop();
   log.running = latest ? {phase: latest.phase, at: latest.at, ...(latest.view ? {view: latest.view} : {})} : null;
-  try { storage?.setItem(DIAG_KEY, JSON.stringify(log)); } catch { /* 書けなくても画面は止めない */ }
+  return JSON.stringify(log);
+}
+
+function writeLog(storage, log) {
+  try { storage?.setItem(DIAG_KEY, logText(log)); } catch { /* 書けなくても画面は止めない */ }
+}
+
+function addRun(storage, log, id, run) {
+  log.runs[id] = run;
+  try { storage?.setItem(RUN_KEY + id, JSON.stringify(run)); log.runs[id] = {...run, own: true}; }
+  catch { /* 印を書けないときは、前の版と同じく DIAG_KEY の中だけに残す */ }
+}
+
+function dropRun(storage, log, id) {
+  delete log.runs[id];
+  try { storage?.removeItem(RUN_KEY + id); } catch { /* 消せなくても画面は止めない */ }
+}
+
+/** 実行 [id] の結果（最後まで・途中で終わった）を1回だけ数える。もう数えてあれば false。 */
+function countOnce(log, id, change) {
+  const at = Date.now(), done = Array.isArray(log.done) ? log.done.filter(item => Array.isArray(item) && at - item[1] < DONE_MS) : [];
+  if (done.some(([name]) => name === id)) return false;
+  change(log);
+  log.done = [...done, [id, at]];
+  return true;
+}
+
+// 書いた内容がほかのタブに届くころに読み直し、別のタブの書き戻しで消えていたら数え直す（2026-12-23）。[after] は確かめ終わってから。
+function settleLater(storage, changes, settle, after) {
+  let tries = SETTLE_TRIES;
+  const since = Date.now();
+  const check = () => {
+    let lost = false;
+    try {
+      const log = readLog(storage);
+      // 画面が裏に回って止まっていた（控えが消えているかもしれない）ときは、二重に数えないよう数え直さない。
+      if (Date.now() - since < DONE_MS / 2) for (const [id, change] of changes) if (countOnce(log, id, change)) lost = true;
+      if (lost || logText(log) !== storage?.getItem(DIAG_KEY)) writeLog(storage, log);
+    } catch { /* 確かめられなくても画面は止めない */ }
+    if (lost && --tries > 0) setTimeout(check, settle); else after?.();
+  };
+  setTimeout(check, settle);
 }
 
 function phaseOf(log, phase) {
@@ -42,6 +112,7 @@ function phaseOf(log, phase) {
 // 実行の識別（2026-12-15）。それまでは実行中の欄（running）が1つだけで、別のタブ（同じ版の2つ目・メルヘン版とP’s CUBE版）を
 // 開くだけで、進行中の更新を「途中で終わった」に数え、正常に終わったあとも自動更新を6時間止めていた。
 // ・このページ（タブ）を開くたびの識別 PAGE_ID と、その中の通し番号で、実行（run）ごとに記録する（log.runs）。終わりは同じ実行を消す。
+// ・実行の記録は、実行ごとの項目（RUN_KEY）に書く。終わりはその項目を消し、ほかのタブに届くまで（SETTLE_MS）ロックを持ち続ける（2026-12-23）。
 // ・実行の間は、その実行の名前の Web Locks を持つ。ページが閉じる・落ちると、ブラウザーが自動で手放す。別のページの実行は、
 //   その名前のロックが持たれている間は進行中として数えず、持たれていなければ途中で終わったとして数える。
 // ・Web Locks の無いブラウザーでは、別のページの実行も今までどおり途中で終わったとして数える（自動更新を止める保険を弱めない）。
@@ -52,12 +123,14 @@ let sequence = 0;
 const ownRuns = new Map();      // `${page}|${phase}` → このページで進行中の実行の識別
 const releases = new Map();     // 実行の識別 → ロックを手放す関数
 
-function leftOver(log, run) {
+// 途中で終わった実行を数え、止める印を残す。[again] は数え直し（そのあとに同じ区切りが最後まで終わっていたら、印は付け直さない）。
+function leftOver(log, run, again = false) {
   if (!run || !Object.hasOwn(PHASES, run.phase)) return;
   const left = phaseOf(log, run.phase);
   left.unfinished++;
   left.last_unfinished_at = run.at;
   left.last_unfinished_view = typeof run.view === 'string' ? run.view : null;
+  if (again && Date.parse(left.last_at) > Date.parse(run.at)) return;
   // Googleドライブの更新の最中に終わっていたら、しばらく起動時の自動更新を止める印を残す（driveHold）。
   if (run.phase === 'drive') log.drive_halt = {at: run.at};
   // 照合の最中に終わっていたら、しばらく照合だけを止める（checkHold。Googleの更新は止めない）。
@@ -100,10 +173,10 @@ function acquireLock(locks, name) {
 /**
  * 重い読み込みの前に呼ぶ（Promise。待ってから読み込みを始める）。前の読み込みが終わっていなければ（ページが落ちた・閉じた）、
  * それを数えてから始める。別のタブ・別の版の画面で進行中の読み込みは数えない（Web Locks で確かめる）。
- * [view] は画面（meruhen・pscube）。[locks]・[page] は試験用。
+ * [view] は画面（meruhen・pscube）。[locks]・[page]・[settle] は試験用。
  */
 export async function phaseStarted(phase, {storage = globalThis.localStorage, now = () => new Date(),
-  locks = globalThis.navigator?.locks, page = PAGE_ID, view = null} = {}) {
+  locks = globalThis.navigator?.locks, page = PAGE_ID, view = null, settle = SETTLE_MS} = {}) {
   if (!Object.hasOwn(PHASES, phase)) return;
   const id = `${page}:${++sequence}`;
   // 記録より先にロックを取る（ほかのタブが、記録はあるのにロックが無い瞬間を見て、途中で終わったと数えないように）。
@@ -116,24 +189,28 @@ export async function phaseStarted(phase, {storage = globalThis.localStorage, no
   const alive = release ? await heldLockNames(locks) : null;
   const key = `${page}|${phase}`;
   const log = readLog(storage);
+  const left = [];
+  const count = (other, run) => {
+    const name = run?.own ? other : `${other}:${run?.at}`;   // 前の版の実行は識別が同じことがあるので、始めた時刻を添える
+    countOnce(log, name, l => leftOver(l, run));
+    left.push([name, l => leftOver(l, run, true)]);
+    dropRun(storage, log, other);
+  };
   // このページで同じ区切りを始め直す（前の実行が終わっていない）なら、前の実行は数える。
   const previous = ownRuns.get(key);
-  if (previous && log.runs[previous]) {
-    leftOver(log, log.runs[previous]);
-    delete log.runs[previous];
-  }
+  if (previous && log.runs[previous]) count(previous, log.runs[previous]);
   ownRuns.delete(key);
   for (const [other, run] of Object.entries(log.runs)) {
     // このページのほかの区切り：区切りは順に行うので、始まった区切りより前のものは終わっていない（数える）。
-    if (run?.page === page) { leftOver(log, run); delete log.runs[other]; ownRuns.delete(`${page}|${run.phase}`); continue; }
+    if (run?.page === page) { count(other, run); ownRuns.delete(`${page}|${run.phase}`); continue; }
     if (alive && alive.has(LOCK_PREFIX + other)) continue;  // 別のタブ・別の版の画面で進行中
     if (alive && Date.parse(run?.at) >= queriedAt) continue;  // 一覧を取ったあとに始まった（進行中）
-    leftOver(log, run);
-    delete log.runs[other];
+    count(other, run);
   }
-  log.runs[id] = {phase, at: now().toISOString(), page, ...(typeof view === 'string' ? {view} : {})};
+  addRun(storage, log, id, {phase, at: now().toISOString(), page, ...(typeof view === 'string' ? {view} : {})});
   ownRuns.set(key, id);
   writeLog(storage, log);
+  if (left.length) settleLater(storage, left, settle);
 }
 
 // 前回のGoogleドライブの更新が途中で終わっていたら、そこからこの時間は起動時の自動更新をしない
@@ -288,24 +365,32 @@ export function recordSaveFailure(info, {storage = globalThis.localStorage, now 
 
 /**
  * 読み込みが終わったら（成功・失敗どちらでも）呼ぶ。このページで始めた同じ区切りの実行を終える（別のタブの実行には触らない）。
- * 始めていない区切り・別のタブが途中で終わったと数えた実行は数えない。[page] は試験用。
+ * 始めていない区切り・別のタブが途中で終わったと数えた実行は数えない。[page]・[settle] は試験用。
  */
-export function phaseFinished(phase, {storage = globalThis.localStorage, now = () => new Date(), page = PAGE_ID} = {}) {
+export function phaseFinished(phase, {storage = globalThis.localStorage, now = () => new Date(), page = PAGE_ID, settle = SETTLE_MS} = {}) {
   const key = `${page}|${phase}`, id = ownRuns.get(key);
   if (!id) return;
   ownRuns.delete(key);
   const release = releases.get(id);
   releases.delete(id);
-  try { finishRun(phase, id, storage, now); }
-  finally { release?.(); }  // 記録を消してからロックを手放す（ほかのタブが、記録が残りロックが無い瞬間を見ないように）
+  // 記録を消し、それがほかのタブに届いてからロックを手放す（ほかのタブが、記録が残りロックが無い瞬間を見ないように）。
+  const change = finishRun(phase, id, storage, now);
+  if (change) settleLater(storage, [[id, change]], settle, release); else release?.();
 }
 
 function finishRun(phase, id, storage, now) {
   const log = readLog(storage);
   const run = log.runs[id];
-  if (!run) return;
-  delete log.runs[id];
+  if (!run) return null;
+  dropRun(storage, log, id);
   const end = now(), ms = Math.max(0, end - Date.parse(run.at));
+  const change = l => finished(l, phase, end, ms);
+  countOnce(log, id, change);
+  writeLog(storage, log);
+  return change;
+}
+
+function finished(log, phase, end, ms) {
   const p = phaseOf(log, phase);
   p.count++;
   p.last_ms = Number.isFinite(ms) ? ms : null;
@@ -319,7 +404,6 @@ function finishRun(phase, id, storage, now) {
   if (phase === 'nextday') delete log.nextday_halt;
   if (phase === 'variety') delete log.variety_halt;
   if (phase === 'answer') delete log.answer_halt;
-  writeLog(storage, log);
 }
 
 // 既にある保存先だけを、版を指定せずに開く（無い保存先を開くと空のまま作られ、ページが正しく作り直せなくなる）。
