@@ -544,7 +544,8 @@ async function fetchViewerCurves(url, site, refs, getJson) {
 }
 // 部品を作り直す前の更新を見送るときの文（閲覧ページ web/index.html・P’s CUBE版 sync.mjs・共有カレンダーで同じ）。
 const VP_PARTS_PENDING = 'Google側で閲覧用の日別の部品を作り直しているところです（PCの書き出しの直後）。少し待ってから更新してください。';
-async function fetchViewerDocument(url, site, getJson, cache) {
+// load：部品の一覧を受け取って読む関数（省くと fetchViewerParts。共有カレンダーは syncViewerDays を渡す。2026-12-25）。
+async function fetchViewerDocument(url, site, getJson, cache, load = parts => fetchViewerParts(url, site, parts, getJson, cache)) {
   const check = new URL(url); check.searchParams.set('check', '1');
   if (site === 'meruhen') check.searchParams.set('access', '1');
   // 更新途中の版変更は、一覧を取り直して1回だけ再試行する。
@@ -558,9 +559,292 @@ async function fetchViewerDocument(url, site, getJson, cache) {
       throw new Error(VP_PARTS_PENDING);
     }
     if (!doc.parts || !globalThis.crypto?.subtle) return getJson(url);
-    try { return await fetchViewerParts(url, site, doc.parts, getJson, cache); }
+    try { return await load(doc.parts); }
     catch (error) { if (attempt) throw error; }
   }
+}
+
+// ---- 1日ずつ読む（共有カレンダー、2026-12-25）----
+// readViewerHistory・fetchViewerParts は、全日分の本文と行を持ってから返す。共有カレンダーはそのあと画面で使う小さな記録に
+// 作り直して元を捨てるので、使い続けるのは約47MBなのに、読む間だけ描画プロセスが約560MB（開くとき）〜1,000MB（更新・初回）
+// まで増えていた（合成15.3万件、Chromium）。ここの2つは、1日ぶんの本文を照合して行に戻し、build(day, rows) に渡したら手放す。
+// 保存先・形・検査は上の2つと同じ。返すもの：{doc（見出し）, stamp（読んだときの保存の版）, days: Map(日 → {sig, value})}。
+// sig はその日の部品のハッシュの並び、value は build が返したもの。
+const vpHeadStamp = head => head ? JSON.stringify([head.revision ?? 0, head.header?.parts_at ?? null, head.header?.exported_at ?? null, head.days]) : '';
+const VP_ASIDE = '|next';
+function vpDayCache() {
+  let opened = null;
+  function open() {
+    if (opened) return opened;
+    opened = new Promise((resolve, reject) => {
+      const request = indexedDB.open('database-viewer-parts-v1', 2);
+      request.onupgradeneeded = () => {
+        for (const name of ['snapshots', 'history-heads', 'history-days']) {
+          if (!request.result.objectStoreNames.contains(name)) request.result.createObjectStore(name);
+        }
+      };
+      request.onerror = () => reject(request.error);
+      request.onblocked = () => reject(new Error('cache blocked'));
+      request.onsuccess = () => resolve(request.result);
+    });
+    opened.catch(() => { opened = null; });
+    return opened;
+  }
+  function close() { opened?.then(db => db.close(), () => { /* 開けなかった */ }); opened = null; }
+  // work(取引) は、取引が終わってから結果を取り出す関数を返す（取引の中で照合・解析を待たない）。
+  async function once(names, mode, work) {
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(names, mode), result = work(tx);
+      tx.oncomplete = () => resolve(result());
+      tx.onabort = tx.onerror = () => reject(tx.error ?? new Error('cache aborted'));
+    });
+  }
+  // 開いたままの接続は、iPhoneでほかのアプリへ移ったときなどに切れることがある。失敗した接続は捨て、読むだけの取引は
+  // 開き直してもう1回だけ試す（書く取引は syncViewerDays の save が1回だけやり直す）。
+  async function run(names, mode, work) {
+    if (!globalThis.indexedDB) throw new Error('端末の保存領域を利用できません。');
+    try { return await once(names, mode, work); }
+    catch (error) { close(); if (mode !== 'readonly') throw error; }
+    return once(names, mode, work);
+  }
+  const one = (name, id) => run(name, 'readonly', tx => { const q = tx.objectStore(name).get(id); return () => q.result ?? null; });
+  const range = key => IDBKeyRange.bound(key + '|', key + '|\uffff');
+  // その日を先に書いておく場所。見出しに無い日は、どの画面も読まないので本来の場所。見出しにある日は控えの場所。
+  const place = (key, day, listed) => key + '|' + day + (listed.has(day) ? VP_ASIDE : '');
+  return {
+    head: async key => globalThis.indexedDB ? one('history-heads', key) : null,
+    legacy: async key => globalThis.indexedDB ? run('snapshots', 'readonly', tx => { const q = tx.objectStore('snapshots').count(key); return () => q.result > 0; }) : false,
+    // その日たちの本文を1つの取引で読む（無い日は null）。aside なら控えの場所を読む。
+    async read(key, days, aside = false) {
+      if (!globalThis.indexedDB) return days.map(() => null);
+      return run('history-days', 'readonly', tx => {
+        const found = days.map(() => null), store = tx.objectStore('history-days');
+        days.forEach((day, i) => { store.get(key + '|' + day + (aside ? VP_ASIDE : '')).onsuccess = event => { found[i] = event.target.result ?? null; }; });
+        return () => found;
+      });
+    },
+    // 控えの場所に本文がある日（前回の更新が途中で止まった分）。
+    async aside(key) {
+      if (!globalThis.indexedDB) return [];
+      return run('history-days', 'readonly', tx => {
+        const q = tx.objectStore('history-days').getAllKeys(range(key));
+        return () => q.result.map(String).filter(k => k.endsWith(VP_ASIDE)).map(k => k.slice(key.length + 1, -VP_ASIDE.length));
+      });
+    },
+    // 確定の前に、読み終えた本文を先に書く。画面が読む内容（見出しと、見出しにある日の本文）は変えない。
+    // 読み始めたときの版（stamp）から変わっていたら、書かずに false。
+    async stage(key, stamp, updates) {
+      return run(['history-heads', 'history-days'], 'readwrite', tx => {
+        let ok = false;
+        const q = tx.objectStore('history-heads').get(key), bodies = tx.objectStore('history-days');
+        q.onsuccess = () => {
+          if (vpHeadStamp(q.result) !== stamp) return;
+          const listed = new Set(q.result?.days);
+          for (const [day, parts] of Object.entries(updates)) bodies.put({parts}, place(key, day, listed));
+          ok = true;
+        };
+        return () => ok;
+      });
+    },
+    // 変わった日（updates と、先に書いた staged の日）と見出しを1つの取引で確定し、いまの見出しを返す。読み始めたときの版から
+    // 変わっていた・もっと新しい一覧で保存済み・先に書いた日が無くなっていたときは、何も書かずに null。
+    async commit(key, {header, updates, staged, stamp}) {
+      return run(['history-heads', 'history-days'], 'readwrite', tx => {
+        let next = null;
+        const heads = tx.objectStore('history-heads'), bodies = tx.objectStore('history-days');
+        const q = heads.get(key), keys = bodies.getAllKeys(range(key));
+        keys.onsuccess = () => {
+          const current = q.result ?? null, listed = new Set(current?.days), have = new Set(keys.result.map(String));
+          if (vpHeadStamp(current) !== stamp || Date.parse(current?.header?.parts_at) > Date.parse(header.parts_at)) return;
+          if (staged.some(day => !have.has(place(key, day, listed)))) return;
+          const changed = [...new Set([...staged, ...Object.keys(updates)])], asides = [...have].filter(k => k.endsWith(VP_ASIDE));
+          // 変わった日も見出しの違いも無ければ書かない（版だけ進めると、開いているほかのタブが次の更新で全日を読み直す）。
+          if (current && !changed.length && !asides.length && vpCanonical(current.header) === vpCanonical(header)) { next = current; return; }
+          for (const [day, parts] of Object.entries(updates)) bodies.put({parts}, key + '|' + day);
+          // 控えの本文は1日ずつ本来の場所へ移し、終わったら控えを全部消す（使わなかった分も）。
+          const moves = staged.filter(day => listed.has(day) && !Object.hasOwn(updates, day));
+          const move = () => {
+            const day = moves.pop();
+            if (day === undefined) { for (const k of asides) bodies.delete(k); return; }
+            bodies.get(place(key, day, listed)).onsuccess = event => { bodies.put(event.target.result, key + '|' + day); move(); };
+          };
+          move();
+          next = {header, days: [...new Set([...listed, ...changed])].sort(), revision: (current?.revision || 0) + 1};
+          heads.put(next, key);
+        };
+        return () => next;
+      });
+    },
+    close,
+  };
+}
+// 本文がハッシュ（とバイト数）に一致するかを答える関数を作る。文字をバイトに直す場所を1つだけ持って使い回す（部品ごとに新しく
+// 作ると、掃除されるまでの分が積み上がる）。digest は呼んだその場で中身を写すので、待つ間に次の部品で上書きしてよい。
+function vpTextChecker() {
+  const encoder = new TextEncoder();
+  let buffer = new Uint8Array(0);
+  return async (text, hash, bytes = null) => {
+    if (typeof text !== 'string') return false;
+    const need = bytes ?? text.length * 3;
+    if (buffer.length < need) buffer = new Uint8Array(need);
+    const {read, written} = encoder.encodeInto(text, buffer);
+    if (read !== text.length || (bytes != null && written !== bytes)) return false;
+    const digest = await globalThis.crypto.subtle.digest('SHA-256', buffer.subarray(0, written));
+    return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('') === hash;
+  };
+}
+// 端末に保存した1日ぶん（一覧に照らさない日）を照合して build に渡す。本文と行はこの関数の外へ出さない（長く待つ関数の
+// 変数に入れると、使い終えても掃除されずに残る）。
+async function vpStoredDay(day, body, build, broken, matches) {
+  const parts = body?.parts;
+  if (!parts || typeof parts !== 'object' || Array.isArray(parts)) throw new Error(broken);
+  const rows = [];
+  for (const [hash, text] of Object.entries(parts)) {
+    if (!await matches(text, hash)) throw new Error(broken);
+    const part = JSON.parse(text);
+    if (!Array.isArray(part) || part.some(r => r?.day !== day)) throw new Error('保存した履歴の日付が一致しません。');
+    for (const row of part) rows.push(row);
+  }
+  return {sig: Object.keys(parts).join(','), value: build(day, rows)};
+}
+/** 端末の日別キャッシュを1日ずつ読む。無ければ null。held（前に返したもの）と保存の版が同じなら、本文を読まずにそのまま使う。 */
+async function loadViewerDays(url, site, build, held = null, cache = vpDayCache()) {
+  const key = vpEndpointKey(url, site), matches = vpTextChecker();
+  try {
+    const head = await cache.head(key);
+    if (!head?.header) return null;
+    const stamp = vpHeadStamp(head), doc = {...head.header, history: true, history_days: head.days};
+    if (held?.stamp === stamp) return {doc, stamp, days: held.days};
+    const days = new Map();
+    for (let i = 0; i < head.days.length; i += VP_BATCH) {
+      const list = head.days.slice(i, i + VP_BATCH), found = await cache.read(key, list);
+      for (let j = 0; j < list.length; j++) {
+        const body = found[j]; found[j] = null; // 使った日の本文から手放す
+        if (!body) throw new Error('保存した履歴の一部がありません。オンラインで最新を読み込んでください。');
+        days.set(list[j], await vpStoredDay(list[j], body, build, '保存した履歴が破損しています。オンラインで最新を読み込んでください。', matches));
+      }
+    }
+    // 読んでいる間に別のタブが書き換えていたら、新旧の日が混ざった内容を返さない。
+    if (vpHeadStamp(await cache.head(key)) !== stamp) throw new Error('履歴が更新されました。もう一度読み込んでください。');
+    return {doc, stamp, days};
+  } finally { cache.close(); }
+}
+/**
+ * 日別の部品で更新する。fetchViewerParts と同じ検査・同じ結果で、同時に持つ本文を8日・8部品ぶんまでにしたもの。
+ * ・held（いま画面に出しているもの）と端末の版が同じで、部品の顔ぶれも同じ日は、読み直さずにそのまま使う。ふだんの更新で
+ *   読むのは、変わった1〜2日だけになる。
+ * ・それ以外の日は端末の本文を1日ずつ照合し、無い・壊れている部品だけを Google から取る。
+ * ・取る部品がまだ続くあいだは、読み終えた日の本文を先に端末へ書いて手放す（stage）。通信が切れても、次は続きから読む。
+ *   画面が読む内容は、全部そろって確定（commit）するまで変わらない。
+ * 旧形式（snapshots）からの移行だけは fetchViewerParts に任せる（返すのは、records を持つ今までの形）。
+ */
+async function syncViewerDays(url, site, manifest, getJson, build, held = null, cache = vpDayCache(), pending = vpPendingStore()) {
+  const m = vpValidManifest(manifest, site), key = vpEndpointKey(url, site), matches = vpTextChecker();
+  const unreadable = () => new Error('履歴を端末から読み出せませんでした。保存データは変更していません。');
+  const conflict = () => new Error('ほかの更新で新しい履歴が保存されています。もう一度読み込んでください。');
+  // 前の版が残した読みかけで容量が足りなかったときのため、それを消してもう1回だけ保存する。
+  const save = async work => {
+    try { return await work(); } catch { /* 下でもう1回だけ試す */ }
+    try { await pending.clear(key); return await work(); }
+    catch { throw new Error('履歴を端末に保存できませんでした。前の保存データは保持しています。空き容量とブラウザの保存設定を確認してください。'); }
+  };
+  try {
+    let head, legacy, resumed;
+    try { head = await cache.head(key); legacy = !head && await cache.legacy(key); resumed = new Set(await cache.aside(key)); }
+    catch { throw unreadable(); }
+    if (legacy) return await fetchViewerParts(url, site, manifest, getJson);
+    const stamp = vpHeadStamp(head), saved = new Set(head?.days), same = head && held?.stamp === stamp ? held.days : new Map();
+    // 一覧にある日 → その日の部品。v1の対象範囲内で消えた日も完成版として空にする。期間外の古い日は残す。
+    const wanted = new Map((m.version === 2 ? m.days : []).map(day => [day, []]));
+    for (const p of m.parts) { if (!wanted.has(p.day)) wanted.set(p.day, []); wanted.get(p.day).push(p); }
+    if (m.version === 1 && wanted.size) {
+      const listed = [...wanted.keys()].sort();
+      for (const day of saved) if (day >= listed[0] && day <= listed.at(-1) && !wanted.has(day)) wanted.set(day, []);
+    }
+    const signature = day => wanted.get(day).map(p => p.hash).join(',');
+    const days = new Map([...new Set([...saved, ...wanted.keys()])].sort().map(day => [day, null]));
+    const waiting = new Map(), missing = []; // 部品がそろうのを待つ日 → そろった分の本文／Google から取る部品
+    const staged = new Set(); // 確定の前に、もう端末へ書いてある日
+    let updates = {}; // 確定のときに書く日 → 本文
+    // その日の部品がそろったら小さな記録にして、保存に使う本文（一覧の順）を返す。
+    const finish = (day, found) => {
+      const texts = {}, rows = [];
+      for (const p of wanted.get(day)) { texts[p.hash] = found[p.hash]; for (const row of vpRows(found[p.hash], p)) rows.push(row); }
+      days.set(day, {sig: signature(day), value: build(day, rows)});
+      return texts;
+    };
+    // そろった日と、部品がまだそろわない日（partial）の本文を先に端末へ書いて手放す。
+    const setAside = async (partial = {}) => {
+      const entries = {...partial, ...updates};
+      if (!Object.keys(entries).length) return;
+      if (!await save(() => cache.stage(key, stamp, entries))) throw conflict();
+      for (const day of Object.keys(updates)) staged.add(day);
+      updates = {};
+    };
+    const names = body => Object.keys(body?.parts ?? {}).sort().join(',');
+    const settle = async (day, body, aside) => {
+      if (!wanted.has(day)) {
+        if (!body) throw new Error('Googleにない過去の履歴が端末で欠損しています。元バックアップから復元してください。保存データは変更していません。');
+        days.set(day, await vpStoredDay(day, body, build, '保存した過去の履歴が破損しています。元バックアップから復元してください。保存データは変更していません。', matches));
+        return;
+      }
+      const found = {}, lost = [], sources = new Set();
+      for (const p of wanted.get(day)) {
+        const source = await matches(body?.parts?.[p.hash], p.hash, p.bytes) ? body
+          : await matches(aside?.parts?.[p.hash], p.hash, p.bytes) ? aside : null;
+        if (source) { found[p.hash] = source.parts[p.hash]; sources.add(source); } else lost.push(p);
+      }
+      if (lost.length) { waiting.set(day, found); missing.push(...lost); return; }
+      const texts = finish(day, found), whole = source => names(source) === names({parts: texts}) && [...sources].every(x => x === source);
+      if (saved.has(day) ? body && whole(body) : !body && !sources.size) return; // 端末は一覧のとおり（記録の無い新しい日も書かない）
+      if (whole(saved.has(day) ? aside : body) && sources.size) staged.add(day); // 前回、先に書いた分がそのまま使える
+      else updates[day] = texts;
+    };
+    const unread = [];
+    for (const day of days.keys()) {
+      const known = same.get(day);
+      if (known && (!wanted.has(day) || known.sig === signature(day))) days.set(day, known); else unread.push(day);
+    }
+    for (let i = 0; i < unread.length; i += VP_BATCH) {
+      const list = unread.slice(i, i + VP_BATCH), again = list.filter(day => resumed.has(day));
+      let bodies, asides;
+      try { bodies = await cache.read(key, list); asides = again.length ? await cache.read(key, again, true) : []; }
+      catch { throw unreadable(); }
+      for (let j = 0; j < list.length; j++) {
+        const body = bodies[j]; bodies[j] = null; // 使った日の本文から手放す
+        await settle(list[j], body, asides[again.indexOf(list[j])]);
+      }
+      if (Object.keys(updates).length >= VP_BATCH) await setAside();
+    }
+    for (let i = 0; i < missing.length; i += VP_BATCH) {
+      const batch = missing.slice(i, i + VP_BATCH), request = new URL(url), partial = {};
+      request.search = ''; request.hash = '';
+      if (site === 'pscube') request.searchParams.set('file', 'pscube');
+      request.searchParams.set('revision', m.revision);
+      request.searchParams.set('parts', batch.map(p => p.hash).join(','));
+      cache.close(); // 通信を待つ間は保存先を開いたままにしない
+      const result = await getJson(request.href);
+      if (result?.format !== VP_FORMAT || result.revision !== m.revision || !Array.isArray(result.parts) ||
+          result.parts.length !== batch.length) throw new Error('閲覧用が更新されました。もう一度読み込んでください。');
+      for (let j = 0; j < batch.length; j++) {
+        const p = batch[j], item = result.parts[j];
+        if (item?.hash !== p.hash || !await matches(item.text, p.hash, p.bytes)) throw new Error('閲覧用の日別データが一致しません。');
+        const found = waiting.get(p.day);
+        found[p.hash] = item.text;
+        if (Object.keys(found).length < wanted.get(p.day).length) { vpRows(item.text, p); partial[p.day] = found; continue; } // 形だけ先に確かめる
+        updates[p.day] = finish(p.day, found); waiting.delete(p.day); delete partial[p.day];
+      }
+      if (i + VP_BATCH < missing.length) await setAside(partial);
+    }
+    const header = {...m.header, ...vpPublicCurves(m), parts_at: m.header.exported_at};
+    const next = await save(() => cache.commit(key, {header, updates, staged: [...staged], stamp}));
+    if (!next) throw conflict();
+    // 前の版の作りで残った読みかけは、もう使わない。
+    try { await pending.clear(key); } catch { /* 残っていても使わない */ }
+    const listed = [...days].filter(([day, d]) => wanted.has(day) || d.sig).map(([day]) => day); // 空になって一覧からも外れた日は入れない
+    return {doc: {...m.header, ...vpPublicCurves(m), history: true, history_days: listed}, stamp: vpHeadStamp(next), days};
+  } finally { cache.close(); }
 }
 
 // 段階2の保存基盤。既存画面はまだ呼ばない。本文を持たない索引と不変の本文を分離する。
@@ -1057,4 +1341,4 @@ function createViewerDayStore({dbName = VD_DB} = {}) {
   return {inspect, writeDays, readRange, streamRange, readMetadata, readQuarantine, migrateLegacy, abandonMigration, syncParts, collect};
 }
 
-export {fetchViewerParts, fetchViewerDocument, fetchViewerCurves, rememberViewerHistory, viewerHistoryCovers, viewerHistoryExists, compareViewerHistory, readViewerDays, readViewerHistory, readViewerHead, createViewerDayStore, viewerPartsHistory, VP_PARTS_PENDING};
+export {fetchViewerParts, fetchViewerDocument, fetchViewerCurves, rememberViewerHistory, viewerHistoryCovers, viewerHistoryExists, compareViewerHistory, readViewerDays, readViewerHistory, readViewerHead, loadViewerDays, syncViewerDays, createViewerDayStore, viewerPartsHistory, VP_PARTS_PENDING};
